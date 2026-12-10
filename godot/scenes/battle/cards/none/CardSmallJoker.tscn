@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cfu45ucrmjeqc"]
+
+[ext_resource type="PackedScene" path="res://scenes/battle/cards/CardView.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://cd3sj7pqetmar" path="res://images/card/suits/ui_small_joker_dragon.webp" id="2_146qf"]
+
+[node name="CardSmallJoker" unique_id=2060879244 instance=ExtResource("1_base")]
+
+[node name="Logo" parent="." index="1" unique_id=1315087185]
+visible = false
+
+[node name="SuitIcon" parent="." index="2" unique_id=1365083311]
+position = Vector2(16.25, 31.25)
+scale = Vector2(0.28045455, 0.27973585)
+texture = ExtResource("2_146qf")
+
+[node name="Label" parent="." index="3" unique_id=199282497]
+offset_left = -56.0
+offset_top = -100.0
+offset_right = -16.0
+offset_bottom = -15.0
+theme_override_font_sizes/font_size = 40
+text = "小
+王"

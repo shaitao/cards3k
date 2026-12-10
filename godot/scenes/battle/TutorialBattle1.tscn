@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ddyiq8w2e1i1y"]
+
+[ext_resource type="PackedScene" uid="uid://cse3kia7jsm4o" path="res://scenes/battle/Battle.tscn" id="1_battle"]
+[ext_resource type="Script" uid="uid://dom7otk720ctf" path="res://scripts/battle/tutorial_battle_1.gd" id="2_tutorial"]
+
+[node name="TutorialBattle1" unique_id=1890021918 instance=ExtResource("1_battle")]
+script = ExtResource("2_tutorial")
+debug_auto_start_on_ready = true
+debug_battle_id = "tutorial_01_debug"
+
+[node name="VisualNovelBalloon" parent="." index="4" unique_id=145033420]
+title_text = "战斗教程"
+
+[editable path="VisualNovelBalloon"]

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://tgy7b1fwdhsc" path="res://scripts/battle/card_view.gd" id="1_card_view"]
+[ext_resource type="Texture2D" uid="uid://c48ay27phm8xd" path="res://images/card/card_face.webp" id="2_face"]
+[ext_resource type="Texture2D" uid="uid://dxrxcoopxd8o6" path="res://images/card/card_face_logo.webp" id="3_logo"]
+[ext_resource type="Texture2D" uid="uid://3abys8708250" path="res://images/card/suits/ui_suit_spades.webp" id="4_spades"]
+[ext_resource type="Texture2D" uid="uid://cp3pq5cods86d" path="res://images/card/card_back.webp" id="5_back"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="6_theme"]
+[ext_resource type="Script" uid="uid://cpgt21xpurgh8" path="res://scripts/transition/async_fade.gd" id="7_async_fade"]
+
+[node name="CardView" type="Node2D" node_paths=PackedStringArray("face_sprite", "suit_sprite", "back_sprite", "rank_label", "fade")]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_card_view")
+face_sprite = NodePath("Face")
+suit_sprite = NodePath("SuitIcon")
+back_sprite = NodePath("Back")
+rank_label = NodePath("Label")
+fade = NodePath("AsyncFade")
+
+[node name="Face" type="Sprite2D" parent="." unique_id=1505972512]
+scale = Vector2(0.35175754, 0.3538)
+texture = ExtResource("2_face")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1315087185]
+position = Vector2(11.25, 45)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_logo")
+
+[node name="SuitIcon" type="Sprite2D" parent="." unique_id=1365083311]
+position = Vector2(-32.5, -23.75)
+scale = Vector2(0.13202248, 0.12326388)
+texture = ExtResource("4_spades")
+
+[node name="Label" type="Label" parent="." unique_id=199282497]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -106.25
+offset_right = -13.0
+offset_bottom = -49.25
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_theme")
+theme_type_variation = &"RankLabel"
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Sprite2D" parent="." unique_id=2090178825]
+visible = false
+scale = Vector2(0.35175305, 0.35407991)
+texture = ExtResource("5_back")
+
+[node name="AsyncFade" type="Node" parent="." unique_id=1103934468]
+script = ExtResource("7_async_fade")
+default_duration = 0.16

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c3jlq5y2xq7bi"
+path="res://.godot/imported/chapter_02_julu.dialogue-13f7822e39949d310e9c58194e36426e.tres"
+
+[deps]
+
+source_file="res://dialogues/chapter_02_julu.dialogue"
+dest_files=["res://.godot/imported/chapter_02_julu.dialogue-13f7822e39949d310e9c58194e36426e.tres"]
+
+[params]
+
+defaults=true

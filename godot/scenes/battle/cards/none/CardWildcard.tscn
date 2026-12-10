@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dkr40h18pgk8k"]
+
+[ext_resource type="PackedScene" uid="uid://bobaampmq77yd" path="res://scenes/battle/cards/CardStandard.tscn" id="1_4sceo"]
+[ext_resource type="Texture2D" uid="uid://dxibtqgtksh8n" path="res://images/card/suits/suit_wildcard.webp" id="2_46f10"]
+
+[node name="CardWildCard" unique_id=1648019915 instance=ExtResource("1_4sceo")]
+
+[node name="SuitIcon" parent="." index="2" unique_id=1365083311]
+position = Vector2(-34.999996, -23.75)
+scale = Vector2(0.20996094, 0.20996094)
+texture = ExtResource("2_46f10")
+
+[node name="Label" parent="." index="3" unique_id=199282497]
+theme_override_colors/font_color = Color(0.1116071, 0.6066221, 0.887453, 1)

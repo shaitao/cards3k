@@ -1,0 +1,12 @@
+[package]
+name = "training"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+cuda = []
+
+[dependencies]
+cards3k-rs = { workspace = true }
+rand = { workspace = true }
+tch = { workspace = true }

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://6n7g4bppgokk"]
+
+[ext_resource type="Script" uid="uid://b2g8ucj3syvhr" path="res://scripts/battle/skill_panel.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://l3gfa5fyvexe" path="res://scenes/battle/skill/SkillSlot.tscn" id="1_slot"]
+[ext_resource type="Texture2D" uid="uid://drwktahtl75f4" path="res://images/skill/pannel/frame_white.webp" id="2_sikr4"]
+[ext_resource type="PackedScene" uid="uid://b3t3p6b1co3qi" path="res://scenes/battle/skill/ProgressBar.tscn" id="3_power_bar"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ai0kb"]
+
+[node name="SkillPanel" type="PanelContainer" unique_id=1605558578 node_paths=PackedStringArray("skill_slots_container", "power_bar")]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -161.0
+offset_bottom = 311.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ai0kb")
+script = ExtResource("1_script")
+skill_slots_container = NodePath("MarginContainer/Body/SkillSlots")
+power_bar = NodePath("MarginContainer/Body/PowerBar")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1550717529]
+layout_mode = 2
+texture = ExtResource("2_sikr4")
+patch_margin_left = 57
+patch_margin_top = 59
+patch_margin_right = 62
+patch_margin_bottom = 62
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1656846521]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer" unique_id=1537464865]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SkillSlots" type="VBoxContainer" parent="MarginContainer/Body" unique_id=1303480281]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SkillSlot1" parent="MarginContainer/Body/SkillSlots" unique_id=1000718689 instance=ExtResource("1_slot")]
+layout_mode = 2
+
+[node name="SkillSlot2" parent="MarginContainer/Body/SkillSlots" unique_id=261453204 instance=ExtResource("1_slot")]
+layout_mode = 2
+
+[node name="SkillSlot3" parent="MarginContainer/Body/SkillSlots" unique_id=724173740 instance=ExtResource("1_slot")]
+layout_mode = 2
+
+[node name="PowerBar" parent="MarginContainer/Body" unique_id=513227423 instance=ExtResource("3_power_bar")]
+layout_mode = 2
+size_flags_vertical = 4
+label_text = "策力"
+
+[node name="Bar" parent="MarginContainer/Body/PowerBar" index="0" unique_id=510170816]
+custom_minimum_size = Vector2(256, 56)
+
+[node name="ValueLabel" parent="MarginContainer/Body/PowerBar/Bar" index="0" unique_id=1915208933]
+theme_override_font_sizes/font_size = 30
+text = "策力：0 / 0"
+
+[editable path="MarginContainer/Body/PowerBar"]

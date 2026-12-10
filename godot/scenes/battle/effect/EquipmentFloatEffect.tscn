@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c3x7rn8y1u2xq"]
+
+[ext_resource type="Script" uid="uid://cvn2i5qjnk38h" path="res://scripts/effect/equipment_float_effect.gd" id="1_effect"]
+[ext_resource type="Texture2D" uid="uid://dvj4gra1f1kk1" path="res://images/item/taiping_essentials.webp" id="2_icon"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="3_theme"]
+[ext_resource type="Script" uid="uid://3y47tp3stjtd" path="res://scripts/transition/async_move.gd" id="4_move"]
+[ext_resource type="Script" uid="uid://cpgt21xpurgh8" path="res://scripts/transition/async_fade.gd" id="5_fade"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.03137255, 0.09803922, 0.09019608, 0.50980395)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_frame"]
+bg_color = Color(0.00784314, 0.0470588, 0.0431373, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.858824, 0.694118, 0.427451, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="EquipmentFloatEffect" type="Node2D" unique_id=459430565 node_paths=PackedStringArray("icon_rect", "message_label", "mover", "fade")]
+script = ExtResource("1_effect")
+icon_texture = ExtResource("2_icon")
+message = "太平要术"
+icon_rect = NodePath("Panel/IconFrame/Icon")
+message_label = NodePath("Panel/Message")
+mover = NodePath("AsyncMove")
+fade = NodePath("AsyncFade")
+
+[node name="Panel" type="Panel" parent="." unique_id=1750374857]
+offset_left = -300.0
+offset_top = -70.0
+offset_right = 320.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="IconFrame" type="Panel" parent="Panel" unique_id=261841245]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 130.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_frame")
+
+[node name="Icon" type="TextureRect" parent="Panel/IconFrame" unique_id=992270118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Message" type="RichTextLabel" parent="Panel" unique_id=1378065459]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 16.0
+offset_right = 605.0
+offset_bottom = 124.0
+theme = ExtResource("3_theme")
+bbcode_enabled = true
+text = "[color=#f6d37a]太平要术[/color]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AsyncMove" type="Node2D" parent="." unique_id=1391073278]
+script = ExtResource("4_move")
+
+[node name="AsyncFade" type="Node" parent="." unique_id=1909571347]
+script = ExtResource("5_fade")

@@ -1,0 +1,3 @@
+[env]
+# torch-sys uses `module` as a type name in its C++20 bindings.
+CXXFLAGS_x86_64_pc_windows_msvc = "/experimental:module- /EHsc"

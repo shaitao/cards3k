@@ -1,0 +1,471 @@
+[gd_scene format=3 uid="uid://dqwoi61sicpeg"]
+
+[ext_resource type="PackedScene" uid="uid://dc1jl3pmae6vi" path="res://scenes/popout/PopoutContainer.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://mrxmrs1bcd26" path="res://scripts/battle/battle_settlement_popout.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" uid="uid://e5io7hx6a0fv" path="res://images/popout/popup_panel.webp" id="4_panel"]
+[ext_resource type="Texture2D" uid="uid://c3f88b8qlpgei" path="res://images/popout/title_plaque.webp" id="5_title_plaque"]
+[ext_resource type="Texture2D" uid="uid://cdfq0f50dlf7v" path="res://images/popout/progress_bar_dark.webp" id="6_progress_under"]
+[ext_resource type="Texture2D" uid="uid://dc2f6lhja0abs" path="res://images/popout/progress_bar_green.webp" id="7_progress_fill"]
+[ext_resource type="Texture2D" uid="uid://dh87umj3e5q4b" path="res://images/popout/rank_diamond.webp" id="8_rank_diamond"]
+[ext_resource type="Texture2D" uid="uid://dmmopp3htjai" path="res://images/popout/coin.webp" id="9_coin"]
+[ext_resource type="PackedScene" path="res://scenes/popout/ConfirmButton.tscn" id="10_confirm_button"]
+[ext_resource type="Texture2D" uid="uid://c7i353pshn4an" path="res://images/popout/side_gem_small.webp" id="11_side_gem"]
+
+[node name="BattleSettlementPopout" unique_id=1861401198 node_paths=PackedStringArray("title_label", "result_label", "rank_label", "score_label", "progress_bar", "b_threshold_label", "a_threshold_label", "s_threshold_label", "b_rank_label", "a_rank_label", "s_rank_label", "enemy_score_label", "pattern_score_label", "skill_score_label", "multiplier_label", "confirm_button") instance=ExtResource("1_base")]
+theme = ExtResource("3_theme")
+script = ExtResource("2_script")
+title_label = NodePath("Center/Content/Stage/PanelGroup/CenterContainer/TitleGroup/TitleLabel")
+result_label = NodePath("Center/Content/Stage/HiddenValues/ResultLabel")
+rank_label = NodePath("Center/Content/Stage/HiddenValues/RankLabel")
+score_label = NodePath("Center/Content/Stage/ScoreGroup/ScoreLabel")
+progress_bar = NodePath("Center/Content/Stage/RatingGroup/Progress")
+b_threshold_label = NodePath("Center/Content/Stage/RatingGroup/BStep/BThreshold")
+a_threshold_label = NodePath("Center/Content/Stage/RatingGroup/AStep/AThreshold")
+s_threshold_label = NodePath("Center/Content/Stage/RatingGroup/SStep/SThreshold")
+b_rank_label = NodePath("Center/Content/Stage/RatingGroup/BStep/BRank")
+a_rank_label = NodePath("Center/Content/Stage/RatingGroup/AStep/ARank")
+s_rank_label = NodePath("Center/Content/Stage/RatingGroup/SStep/SRank")
+enemy_score_label = NodePath("Center/Content/Stage/HiddenValues/EnemyValue")
+pattern_score_label = NodePath("Center/Content/Stage/HiddenValues/PatternValue")
+skill_score_label = NodePath("Center/Content/Stage/HiddenValues/SkillValue")
+multiplier_label = NodePath("Center/Content/Stage/HiddenValues/MultiplierValue")
+confirm_button = NodePath("Center/Content/Stage/ConfirmButton")
+
+[node name="Content" parent="Center" parent_id_path=PackedInt32Array(1781637335) index="0" unique_id=565319617]
+custom_minimum_size = Vector2(960, 430)
+
+[node name="Stage" type="Control" parent="Center/Content" index="0" unique_id=1461397611]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelGroup" type="Control" parent="Center/Content/Stage" index="0" unique_id=1077344416]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -451.0
+offset_top = -208.0
+offset_right = 451.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Center/Content/Stage/PanelGroup" index="0" unique_id=305230905]
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -4.0
+offset_right = 451.0
+offset_bottom = 212.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_panel")
+region_rect = Rect2(-10.911026, -7.568817, 954.1224, 476.58652)
+patch_margin_left = 132
+patch_margin_top = 100
+patch_margin_right = 126
+patch_margin_bottom = 112
+
+[node name="LeftGem" type="TextureRect" parent="Center/Content/Stage/PanelGroup" index="1" unique_id=1538608872]
+layout_mode = 1
+offset_left = 33.0
+offset_top = 192.0
+offset_right = 49.0
+offset_bottom = 222.0
+mouse_filter = 2
+texture = ExtResource("11_side_gem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightGem" type="TextureRect" parent="Center/Content/Stage/PanelGroup" index="2" unique_id=1275768195]
+layout_mode = 1
+offset_left = 853.0
+offset_top = 192.0
+offset_right = 869.0
+offset_bottom = 222.0
+mouse_filter = 2
+texture = ExtResource("11_side_gem")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="CenterContainer" type="CenterContainer" parent="Center/Content/Stage/PanelGroup" index="3" unique_id=504263758]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = -43.0
+offset_right = 200.0
+offset_bottom = 57.0
+grow_horizontal = 2
+
+[node name="TitleGroup" type="Control" parent="Center/Content/Stage/PanelGroup/CenterContainer" index="0" unique_id=978407285]
+custom_minimum_size = Vector2(353, 100)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitlePlaque" type="TextureRect" parent="Center/Content/Stage/PanelGroup/CenterContainer/TitleGroup" index="0" unique_id=1345729608]
+layout_mode = 1
+offset_right = 354.0
+offset_bottom = 88.0
+mouse_filter = 2
+texture = ExtResource("5_title_plaque")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Center/Content/Stage/PanelGroup/CenterContainer/TitleGroup" index="1" unique_id=208103491]
+layout_mode = 1
+offset_left = 45.0
+offset_top = 18.0
+offset_right = 309.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color(1, 0.86, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.08, 0.02, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 40
+text = "胜局结算"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingGroup" type="Control" parent="Center/Content/Stage" index="1" unique_id=1974220740]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 124.0
+offset_right = 300.0
+offset_bottom = 253.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Progress" type="TextureProgressBar" parent="Center/Content/Stage/RatingGroup" index="0" unique_id=233882002]
+layout_mode = 1
+offset_left = 74.0
+offset_top = 43.0
+offset_right = 526.0
+offset_bottom = 84.0
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_progress_under")
+texture_progress = ExtResource("7_progress_fill")
+
+[node name="BStep" type="Control" parent="Center/Content/Stage/RatingGroup" index="1" unique_id=863417526]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 14.0
+offset_right = 134.0
+offset_bottom = 129.0
+mouse_filter = 2
+
+[node name="BThreshold" type="Label" parent="Center/Content/Stage/RatingGroup/BStep" index="0" unique_id=1650563790]
+layout_mode = 1
+offset_left = 20.0
+offset_right = 100.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.96, 0.82, 0.53, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BDiamond" type="TextureRect" parent="Center/Content/Stage/RatingGroup/BStep" index="1" unique_id=1254690449]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 24.0
+offset_right = 98.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("8_rank_diamond")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BRank" type="Label" parent="Center/Content/Stage/RatingGroup/BStep" index="2" unique_id=228316372]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 30.0
+offset_right = 98.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.96, 0.82, 0.53, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 34
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BCoin" type="TextureRect" parent="Center/Content/Stage/RatingGroup/BStep" index="3" unique_id=334237411]
+layout_mode = 1
+offset_left = 47.0
+offset_top = 101.0
+offset_right = 73.0
+offset_bottom = 127.0
+mouse_filter = 2
+texture = ExtResource("9_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BReward" type="Label" parent="Center/Content/Stage/RatingGroup/BStep" index="4" unique_id=339594148]
+layout_mode = 1
+offset_left = 79.0
+offset_top = 100.0
+offset_right = 119.0
+offset_bottom = 129.0
+theme_override_colors/font_color = Color(0.96, 0.86, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "1"
+vertical_alignment = 1
+
+[node name="AStep" type="Control" parent="Center/Content/Stage/RatingGroup" index="2" unique_id=225840558]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -64.5
+offset_right = 60.0
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AThreshold" type="Label" parent="Center/Content/Stage/RatingGroup/AStep" index="0" unique_id=755097738]
+layout_mode = 1
+offset_left = 20.0
+offset_right = 100.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.96, 0.82, 0.53, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
+text = "50"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ADiamond" type="TextureRect" parent="Center/Content/Stage/RatingGroup/AStep" index="1" unique_id=1226668214]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 24.0
+offset_right = 98.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("8_rank_diamond")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ARank" type="Label" parent="Center/Content/Stage/RatingGroup/AStep" index="2" unique_id=1077931532]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 30.0
+offset_right = 98.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.96, 0.82, 0.53, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 34
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ACoin" type="TextureRect" parent="Center/Content/Stage/RatingGroup/AStep" index="3" unique_id=851898384]
+layout_mode = 1
+offset_left = 48.0
+offset_top = 101.0
+offset_right = 74.0
+offset_bottom = 127.0
+mouse_filter = 2
+texture = ExtResource("9_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AReward" type="Label" parent="Center/Content/Stage/RatingGroup/AStep" index="4" unique_id=955953838]
+layout_mode = 1
+offset_left = 80.0
+offset_top = 100.0
+offset_right = 120.0
+offset_bottom = 129.0
+theme_override_colors/font_color = Color(0.96, 0.86, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "3"
+vertical_alignment = 1
+
+[node name="SStep" type="Control" parent="Center/Content/Stage/RatingGroup" index="3" unique_id=1211943016]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 466.0
+offset_right = 586.0
+offset_bottom = 129.0
+mouse_filter = 2
+
+[node name="SThreshold" type="Label" parent="Center/Content/Stage/RatingGroup/SStep" index="0" unique_id=1706683299]
+layout_mode = 1
+offset_left = 20.0
+offset_right = 100.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.96, 0.82, 0.53, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SDiamond" type="TextureRect" parent="Center/Content/Stage/RatingGroup/SStep" index="1" unique_id=2063596355]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 24.0
+offset_right = 98.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("8_rank_diamond")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SRank" type="Label" parent="Center/Content/Stage/RatingGroup/SStep" index="2" unique_id=2078608924]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 30.0
+offset_right = 98.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.96, 0.82, 0.53, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 34
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SCoin" type="TextureRect" parent="Center/Content/Stage/RatingGroup/SStep" index="3" unique_id=2040921711]
+layout_mode = 1
+offset_left = 48.0
+offset_top = 101.0
+offset_right = 74.0
+offset_bottom = 127.0
+mouse_filter = 2
+texture = ExtResource("9_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SReward" type="Label" parent="Center/Content/Stage/RatingGroup/SStep" index="4" unique_id=1585405754]
+layout_mode = 1
+offset_left = 80.0
+offset_top = 100.0
+offset_right = 120.0
+offset_bottom = 129.0
+theme_override_colors/font_color = Color(0.96, 0.86, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "5"
+vertical_alignment = 1
+
+[node name="ScoreGroup" type="Control" parent="Center/Content/Stage" index="2" unique_id=694641187]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -166.0
+offset_top = 275.0
+offset_right = 166.0
+offset_bottom = 343.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="ScoreTitle" type="Label" parent="Center/Content/Stage/ScoreGroup" index="0" unique_id=713782953]
+layout_mode = 1
+offset_right = 168.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 0.86, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.08, 0.02, 0.98)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 44
+text = "得分："
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Center/Content/Stage/ScoreGroup" index="1" unique_id=337449071]
+layout_mode = 1
+offset_left = 176.0
+offset_right = 332.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.08, 0.02, 0.98)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 48
+text = "102"
+vertical_alignment = 1
+
+[node name="ConfirmButton" parent="Center/Content/Stage" index="3" instance=ExtResource("10_confirm_button")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -118.0
+offset_right = 124.0
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "确认"
+
+[node name="HiddenValues" type="Control" parent="Center/Content/Stage" index="4" unique_id=1862268534]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="ResultLabel" type="Label" parent="Center/Content/Stage/HiddenValues" index="0" unique_id=113955257]
+layout_mode = 0
+text = "胜利"
+
+[node name="RankLabel" type="Label" parent="Center/Content/Stage/HiddenValues" index="1" unique_id=1889016287]
+layout_mode = 0
+text = "S"
+
+[node name="EnemyValue" type="Label" parent="Center/Content/Stage/HiddenValues" index="2" unique_id=1071792764]
+layout_mode = 0
+text = "0"
+
+[node name="PatternValue" type="Label" parent="Center/Content/Stage/HiddenValues" index="3" unique_id=2117030181]
+layout_mode = 0
+text = "0"
+
+[node name="SkillValue" type="Label" parent="Center/Content/Stage/HiddenValues" index="4" unique_id=1941168347]
+layout_mode = 0
+text = "0"
+
+[node name="MultiplierValue" type="Label" parent="Center/Content/Stage/HiddenValues" index="5" unique_id=590555533]
+layout_mode = 0
+text = "x1"
+
+[node name="CloseButton" parent="Center/Content" index="1" unique_id=783100030]
+visible = false
+offset_left = -42.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 42.0
+disabled = true

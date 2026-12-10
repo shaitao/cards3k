@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cnocpwudna5d6"]
+
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="1_dg6vr"]
+[ext_resource type="Script" uid="uid://bbc3w8e8or17u" path="res://scripts/transition/dialogue_transition.gd" id="1_dialogue_transition"]
+[ext_resource type="Script" uid="uid://cpgt21xpurgh8" path="res://scripts/transition/async_fade.gd" id="2_async_fade"]
+
+[node name="DialogueTransition" type="Control" unique_id=464129538 node_paths=PackedStringArray("mask", "title_label", "mask_fade", "title_fade")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_dg6vr")
+script = ExtResource("1_dialogue_transition")
+mask = NodePath("Mask")
+title_label = NodePath("CenterContainer/TitleLabel")
+mask_fade = NodePath("Mask/AsyncFade")
+title_fade = NodePath("CenterContainer/TitleLabel/AsyncFade")
+
+[node name="Mask" type="ColorRect" parent="." unique_id=214150313]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AsyncFade" type="Node" parent="Mask" unique_id=1924501948 node_paths=PackedStringArray("faded_node")]
+script = ExtResource("2_async_fade")
+faded_node = NodePath("..")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1401680642]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer" unique_id=1828123532]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 96
+text = "章节标题"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AsyncFade" type="Node" parent="CenterContainer/TitleLabel" unique_id=864169600 node_paths=PackedStringArray("faded_node")]
+script = ExtResource("2_async_fade")
+faded_node = NodePath("..")

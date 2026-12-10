@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://images/background/01/01.04.南华观远景.webp" id="2_mountain"]
+[ext_resource type="FontFile" path="res://fonts/jiyedazi.ttf" id="3_title"]
+
+[sub_resource type="Gradient" id="Shade"]
+offsets = PackedFloat32Array(0, 0.38, 0.8, 1)
+colors = PackedColorArray(0.035, 0.085, 0.095, 0.91, 0.045, 0.09, 0.1, 0.63, 0.07, 0.12, 0.13, 0.04, 0.07, 0.12, 0.13, 0)
+
+[sub_resource type="GradientTexture2D" id="Ink"]
+gradient = SubResource("Shade")
+fill_to = Vector2(1, 0)
+
+[sub_resource type="StyleBoxFlat" id="ButtonRest"]
+bg_color = Color(0.025, 0.065, 0.075, 0.65)
+border_width_bottom = 1
+border_color = Color(0.86, 0.79, 0.6, 0.55)
+content_margin_left = 24.0
+
+[sub_resource type="StyleBoxFlat" id="ButtonActive"]
+bg_color = Color(0.16, 0.23, 0.22, 0.96)
+border_width_left = 4
+border_color = Color(0.93, 0.77, 0.47, 1)
+content_margin_left = 24.0
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+draw_center = false
+border_width_left = 4
+border_color = Color(0.93, 0.77, 0.47, 1)
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font = ExtResource("3_title")
+Button/font_sizes/font_size = 34
+Button/colors/font_color = Color(0.98, 0.94, 0.84, 1)
+Button/styles/normal = SubResource("ButtonRest")
+Button/styles/hover = SubResource("ButtonActive")
+Button/styles/pressed = SubResource("ButtonActive")
+Button/styles/focus = SubResource("ButtonFocus")
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("MenuTheme")
+script = ExtResource("1_menu")
+
+[node name="Landscape" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_mountain")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("Ink")
+expand_mode = 1
+
+[node name="Menu" type="VBoxContainer" parent="."]
+anchor_left = 0.09
+anchor_top = 0.5
+anchor_right = 0.09
+anchor_bottom = 0.5
+offset_top = -258.0
+offset_right = 410.0
+offset_bottom = 258.0
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Menu"]
+custom_minimum_size = Vector2(0, 130)
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 86
+theme_override_colors/font_color = Color(0.96, 0.88, 0.69, 1)
+text = "三国卡牌"
+
+[node name="Story" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+text = "剧情"
+alignment = 0
+
+[node name="PPO" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+text = "打牌（PPO）"
+alignment = 0
+
+[node name="GRPO" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+text = "打牌（GRPO）"
+alignment = 0
+
+[node name="GSPO" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+text = "打牌（GSPO）"
+alignment = 0
+
+[node name="Status" type="Label" parent="Menu"]
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 22

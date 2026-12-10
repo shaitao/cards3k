@@ -1,0 +1,300 @@
+[gd_scene format=3 uid="uid://u7stkhqqy5s5"]
+
+[ext_resource type="PackedScene" uid="uid://dc1jl3pmae6vi" path="res://scenes/popout/PopoutContainer.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://c5j4kmm1043yt" path="res://scripts/shop/shop_popout.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" uid="uid://e5io7hx6a0fv" path="res://images/popout/popup_panel.webp" id="4_panel"]
+[ext_resource type="Texture2D" uid="uid://c3f88b8qlpgei" path="res://images/popout/title_plaque.webp" id="5_title"]
+[ext_resource type="PackedScene" uid="uid://dhpqk753e4ter" path="res://scenes/popout/ConfirmButton.tscn" id="6_button"]
+[ext_resource type="PackedScene" uid="uid://xpqlghmy1uia" path="res://scenes/shop/ShopShelf.tscn" id="8_shelf"]
+[ext_resource type="Texture2D" uid="uid://c7i353pshn4an" path="res://images/popout/side_gem_small.webp" id="9_gem"]
+[ext_resource type="Texture2D" uid="uid://dmmopp3htjai" path="res://images/popout/coin.webp" id="10_coin"]
+[ext_resource type="PackedScene" uid="uid://bnxunsigqntn8" path="res://scenes/shop/ShopPurchaseConfirmPopout.tscn" id="11_purchase_confirm"]
+
+[node name="ShopPopout" unique_id=1497873910 node_paths=PackedStringArray("refresh_button", "confirm_button", "money_label", "today_shelf", "premium_shelf", "notification_anchor") instance=ExtResource("1_base")]
+theme = ExtResource("3_theme")
+script = ExtResource("2_script")
+refresh_button = NodePath("Center/Content/Stage/ButtonRow/RefreshButton")
+confirm_button = NodePath("Center/Content/Stage/ButtonRow/ConfirmButton")
+money_label = NodePath("Center/Content/Stage/MoneyDisplay/MoneyLabel")
+today_shelf = NodePath("Center/Content/Stage/LayoutMargin/ShelvesLayout/TodayShelf")
+premium_shelf = NodePath("Center/Content/Stage/LayoutMargin/ShelvesLayout/RareShelf")
+notification_anchor = NodePath("Center/Content/Stage")
+purchase_confirm_scene = ExtResource("11_purchase_confirm")
+player_money = 0
+
+[node name="Content" parent="Center" parent_id_path=PackedInt32Array(1781637335) index="0" unique_id=565319617]
+custom_minimum_size = Vector2(0, 0)
+
+[node name="Stage" type="Control" parent="Center/Content" index="0" unique_id=42171730]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelCenter" type="CenterContainer" parent="Center/Content/Stage" index="0" unique_id=1312446600]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -450.0
+offset_right = 600.0
+offset_bottom = 450.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelGroup" type="Control" parent="Center/Content/Stage/PanelCenter" index="0" unique_id=614497043]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelArt" type="NinePatchRect" parent="Center/Content/Stage/PanelCenter/PanelGroup" index="0" unique_id=2050048987]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -400.0
+offset_right = 550.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_panel")
+patch_margin_left = 120
+patch_margin_top = 80
+patch_margin_right = 119
+patch_margin_bottom = 78
+
+[node name="LeftGem" type="TextureRect" parent="Center/Content/Stage/PanelCenter/PanelGroup" index="1" unique_id=437594772]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 500.0
+offset_top = -16.0
+offset_right = 516.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_gem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightGem" type="TextureRect" parent="Center/Content/Stage/PanelCenter/PanelGroup" index="2" unique_id=865702545]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -516.0
+offset_top = -16.0
+offset_right = -500.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_gem")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="LayoutMargin" type="MarginContainer" parent="Center/Content/Stage" index="1" unique_id=162751713]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_right = 60
+
+[node name="ShelvesLayout" type="VBoxContainer" parent="Center/Content/Stage/LayoutMargin" index="0" unique_id=2141600409]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 30
+
+[node name="TodayShelf" parent="Center/Content/Stage/LayoutMargin/ShelvesLayout" index="0" unique_id=278048765 instance=ExtResource("8_shelf")]
+layout_mode = 2
+
+[node name="RareShelf" parent="Center/Content/Stage/LayoutMargin/ShelvesLayout" index="1" unique_id=1530251796 instance=ExtResource("8_shelf")]
+layout_mode = 2
+
+[node name="SectionLabel" parent="Center/Content/Stage/LayoutMargin/ShelvesLayout/RareShelf/ContentMargin/ShelfRow" parent_id_path=PackedInt32Array(1530251796, 1884990134) index="0" unique_id=1711001261]
+text = "珍品备选"
+
+[node name="ButtonRow" type="HBoxContainer" parent="Center/Content/Stage" index="2" unique_id=719979102]
+layout_mode = 0
+offset_left = -260.0
+offset_top = 301.0
+offset_right = 260.0
+offset_bottom = 355.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="RefreshButton" parent="Center/Content/Stage/ButtonRow" index="0" unique_id=1846492894 instance=ExtResource("6_button")]
+layout_mode = 2
+text = ""
+
+[node name="CenterContainer" type="CenterContainer" parent="Center/Content/Stage/ButtonRow/RefreshButton" index="0" unique_id=944622351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Center/Content/Stage/ButtonRow/RefreshButton/CenterContainer" index="0" unique_id=999911269]
+layout_mode = 2
+
+[node name="Cost" type="Label" parent="Center/Content/Stage/ButtonRow/RefreshButton/CenterContainer/HBoxContainer" index="0" unique_id=2037330135]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.101960786, 0.019607844, 1)
+theme_override_font_sizes/font_size = 29
+text = "2"
+
+[node name="TextureRect" type="TextureRect" parent="Center/Content/Stage/ButtonRow/RefreshButton/CenterContainer/HBoxContainer" index="1" unique_id=950571002]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("10_coin")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Center/Content/Stage/ButtonRow/RefreshButton/CenterContainer/HBoxContainer" index="2" unique_id=1025235253]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.101960786, 0.019607844, 1)
+theme_override_font_sizes/font_size = 29
+text = " 刷新"
+
+[node name="ConfirmButton" parent="Center/Content/Stage/ButtonRow" index="1" unique_id=64965590 instance=ExtResource("6_button")]
+layout_mode = 2
+text = "完成"
+
+[node name="TitleCenter" type="CenterContainer" parent="Center/Content/Stage" index="3" unique_id=2095682094]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = -445.0
+offset_right = 300.0
+offset_bottom = -355.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TitleGroup" type="Control" parent="Center/Content/Stage/TitleCenter" index="0" unique_id=1006730890]
+custom_minimum_size = Vector2(380, 90)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitlePlaque" type="TextureRect" parent="Center/Content/Stage/TitleCenter/TitleGroup" index="0" unique_id=1040756036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Center/Content/Stage/TitleCenter/TitleGroup" index="1" unique_id=801123287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = 18.0
+offset_right = -54.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 36
+text = "云游商铺"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Center/Content/Stage" index="4" unique_id=529711683]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -455.0
+offset_top = -323.0
+offset_right = 455.0
+offset_bottom = -298.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.93, 0.81, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 25
+text = "战后可购买一件装备，或刷新货架"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoneyDisplay" type="HBoxContainer" parent="Center/Content/Stage" index="5" unique_id=1183940556]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 288.0
+offset_top = -361.0
+offset_right = 436.0
+offset_bottom = -325.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="MoneyIcon" type="TextureRect" parent="Center/Content/Stage/MoneyDisplay" index="0" unique_id=2100448467]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="Center/Content/Stage/MoneyDisplay" index="1" unique_id=830083679]
+custom_minimum_size = Vector2(72, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 24
+text = "0"
+vertical_alignment = 1
+
+[node name="CloseButton" parent="Center/Content" index="1" unique_id=783100030]
+visible = false
+offset_left = -42.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 42.0
+disabled = true
+
+[editable path="Center/Content/Stage/LayoutMargin/ShelvesLayout/RareShelf"]

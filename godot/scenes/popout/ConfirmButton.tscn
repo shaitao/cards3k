@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dhpqk753e4ter"]
+
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="1_theme"]
+[ext_resource type="Texture2D" uid="uid://cm2xl1g8vcesd" path="res://images/popout/confirm_button.webp" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://2swx5yehkmv" path="res://images/popout/confirm_button_hover.webp" id="3_hover"]
+[ext_resource type="Texture2D" uid="uid://wt2tauttvrob" path="res://images/popout/confirm_button_pressed.webp" id="4_pressed"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+texture = ExtResource("2_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+texture = ExtResource("4_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover"]
+texture = ExtResource("3_hover")
+
+[node name="ConfirmButton" type="Button" unique_id=1844214676]
+custom_minimum_size = Vector2(230, 54)
+offset_right = 230.0
+offset_bottom = 54.0
+focus_mode = 0
+theme = ExtResource("1_theme")
+theme_override_colors/font_color = Color(0.18, 0.1, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.06, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.28, 0.13, 0.02, 1)
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_normal")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hover")
+text = "确认"

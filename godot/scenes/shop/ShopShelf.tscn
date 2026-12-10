@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://xpqlghmy1uia"]
+
+[ext_resource type="PackedScene" uid="uid://dpor8v236qwsk" path="res://scenes/shop/ShopItem.tscn" id="1_item"]
+[ext_resource type="Script" uid="uid://v2emjwefxmkw" path="res://scripts/shop/shop_shelf.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_row"]
+bg_color = Color(0.025, 0.16, 0.145, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.58, 0.32, 0.92)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="ShopShelf" type="PanelContainer" unique_id=1593596290 node_paths=PackedStringArray("items_container")]
+custom_minimum_size = Vector2(0, 163)
+offset_right = 960.0
+offset_bottom = 163.0
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+script = ExtResource("2_script")
+item_scene = ExtResource("1_item")
+items_container = NodePath("ContentMargin/ShelfRow/Items")
+
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=1808830464]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 10
+
+[node name="ShelfRow" type="HBoxContainer" parent="ContentMargin" unique_id=1884990134]
+custom_minimum_size = Vector2(0, 230)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 55
+
+[node name="SectionLabel" type="Label" parent="ContentMargin/ShelfRow" unique_id=1711001261]
+custom_minimum_size = Vector2(190, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 31
+text = "今日货架"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Items" type="HBoxContainer" parent="ContentMargin/ShelfRow" unique_id=122254206]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 35
+alignment = 1
+
+[node name="Item01" parent="ContentMargin/ShelfRow/Items" unique_id=1047159736 instance=ExtResource("1_item")]
+layout_mode = 2
+
+[node name="Item02" parent="ContentMargin/ShelfRow/Items" unique_id=829353734 instance=ExtResource("1_item")]
+layout_mode = 2
+equipment_kind = 13
+
+[node name="Item03" parent="ContentMargin/ShelfRow/Items" unique_id=614621329 instance=ExtResource("1_item")]
+layout_mode = 2
+equipment_kind = 24
+
+[node name="Item04" parent="ContentMargin/ShelfRow/Items" unique_id=130451222 instance=ExtResource("1_item")]
+layout_mode = 2
+equipment_kind = 38

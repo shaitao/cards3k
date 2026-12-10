@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b3t3p6b1co3qi"]
+
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="1_b02li"]
+[ext_resource type="Script" uid="uid://dohopg33w743h" path="res://scripts/battle/progress_bar.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dkt2gjdc5jigc" path="res://images/skill/pannel/progress_back.webp" id="2_back"]
+[ext_resource type="Texture2D" uid="uid://ehin17onntfa" path="res://images/skill/pannel/progress_filled.webp" id="3_filled"]
+
+[node name="ProgressBar" type="MarginContainer" unique_id=1650724963 node_paths=PackedStringArray("bar", "value_label")]
+custom_minimum_size = Vector2(176, 42)
+offset_right = 176.0
+offset_bottom = 42.0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = ExtResource("1_b02li")
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_script")
+bar = NodePath("Bar")
+value_label = NodePath("Bar/ValueLabel")
+
+[node name="Bar" type="TextureProgressBar" parent="." unique_id=510170816]
+custom_minimum_size = Vector2(176, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+max_value = 1.0
+nine_patch_stretch = true
+stretch_margin_left = 16
+stretch_margin_top = 16
+stretch_margin_right = 16
+stretch_margin_bottom = 16
+texture_under = ExtResource("2_back")
+texture_progress = ExtResource("3_filled")
+
+[node name="ValueLabel" type="Label" parent="Bar" unique_id=1915208933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8597333, 0.8044043, 0.656136, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "进度：0.0 / 0.0"
+horizontal_alignment = 1
+vertical_alignment = 1

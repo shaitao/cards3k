@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://dtbel44kvu0ju"]
+
+[ext_resource type="Script" uid="uid://86q43ikwow5u" path="res://scripts/novel/visual_novel_balloon.gd" id="1_vn_balloon"]
+[ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/dialogue_label.gd" id="2_dialogue_label"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="3_vn_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.019607844, 0.019607844, 0.015686275, 0.64705884)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="VisualNovelBalloon" type="CanvasLayer" unique_id=145033420 node_paths=PackedStringArray("title_label", "mask", "speaker_label", "dialogue_label", "responses_box", "auto_button", "save_button", "load_button", "progress_label")]
+visible = false
+script = ExtResource("1_vn_balloon")
+title_label = NodePath("Root/TitleLabel")
+mask = NodePath("Mask")
+speaker_label = NodePath("Root/DialoguePanel/Margin/Layout/Header/SpeakerLabel")
+dialogue_label = NodePath("Root/DialoguePanel/Margin/Layout/DialogueLabel")
+responses_box = NodePath("Root/DialoguePanel/Margin/Layout/ResponsesBox")
+auto_button = NodePath("Root/DialoguePanel/Margin/Layout/ControlBar/AutoButton")
+save_button = NodePath("Root/DialoguePanel/Margin/Layout/ControlBar/SaveButton")
+load_button = NodePath("Root/DialoguePanel/Margin/Layout/ControlBar/LoadButton")
+progress_label = NodePath("Root/DialoguePanel/Margin/Layout/Header/ProgressLabel")
+
+[node name="Mask" type="Control" parent="." unique_id=2076221721]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Root" type="Control" parent="." unique_id=261713710]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_vn_theme")
+
+[node name="Backdrop" type="ColorRect" parent="Root" unique_id=936937296]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.045, 0.04, 1)
+
+[node name="Wash" type="ColorRect" parent="Root" unique_id=31227057]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.28)
+
+[node name="TitleLabel" type="Label" parent="Root" unique_id=1236885808]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 34.0
+offset_right = 414.0
+offset_bottom = 73.0
+theme_type_variation = &"VNTitleLabel"
+theme_override_colors/font_outline_color = Color(0.22133106, 0.21338552, 0.011985447, 1)
+theme_override_constants/outline_size = 5
+text = "第一章  南华试炼"
+
+[node name="TopHint" type="Label" parent="Root" unique_id=1055864342]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 420.0
+offset_top = 38.0
+offset_right = -48.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_type_variation = &"VNHintLabel"
+text = "点击屏幕：补全文字 / 下一句    Esc：补全文字"
+horizontal_alignment = 2
+
+[node name="DialoguePanel" type="PanelContainer" parent="Root" unique_id=2108240563]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = -214.0
+offset_right = -56.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/DialoguePanel" unique_id=520996837]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Root/DialoguePanel/Margin" unique_id=1236729838]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/DialoguePanel/Margin/Layout" unique_id=1589956007]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SpeakerLabel" type="Label" parent="Root/DialoguePanel/Margin/Layout/Header" unique_id=544864095]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 34)
+layout_mode = 2
+theme_type_variation = &"VNSpeakerLabel"
+text = "南华仙人"
+
+[node name="Spacer" type="Control" parent="Root/DialoguePanel/Margin/Layout/Header" unique_id=1267753711]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ProgressLabel" type="Label" parent="Root/DialoguePanel/Margin/Layout/Header" unique_id=369601071]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 40)
+layout_mode = 2
+theme_type_variation = &"VNProgressLabel"
+text = "▶"
+horizontal_alignment = 1
+
+[node name="DialogueLabel" type="RichTextLabel" parent="Root/DialoguePanel/Margin/Layout" unique_id=52161603]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"VNDialogueLabel"
+bbcode_enabled = true
+text = "[color=#f2ede0]若救一人，便要舍一人；若救百姓，便要承百姓之苦。[/color] 🌾"
+fit_content = true
+scroll_active = false
+script = ExtResource("2_dialogue_label")
+seconds_per_step = 0.035
+pause_at_characters = "。？！…"
+skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
+seconds_per_pause_step = 0.1
+
+[node name="ResponsesBox" type="VBoxContainer" parent="Root/DialoguePanel/Margin/Layout" unique_id=1376451821]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ControlBar" type="HBoxContainer" parent="Root/DialoguePanel/Margin/Layout" unique_id=1895319798]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="SaveButton" type="Button" parent="Root/DialoguePanel/Margin/Layout/ControlBar" unique_id=1674076590]
+custom_minimum_size = Vector2(82, 34)
+layout_mode = 2
+text = "保存"
+
+[node name="LoadButton" type="Button" parent="Root/DialoguePanel/Margin/Layout/ControlBar" unique_id=1670707171]
+custom_minimum_size = Vector2(82, 34)
+layout_mode = 2
+text = "读取"
+
+[node name="AutoButton" type="Button" parent="Root/DialoguePanel/Margin/Layout/ControlBar" unique_id=653781996]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(116, 34)
+layout_mode = 2
+toggle_mode = true
+text = "自动：关"
+
+[connection signal="pressed" from="Root/DialoguePanel/Margin/Layout/ControlBar/AutoButton" to="." method="_on_auto_button_pressed"]

@@ -1,0 +1,305 @@
+# 第一章：南华试炼
+
+~ start
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.01.昏臣醉宴", "scene")
+东汉末年，朝纲日坏，天灾连年。
+洛阳宫阙之中，宦官把持朝政，卖官鬻爵之风盛行。朝堂之上，权位可以买，法度可以卖，唯独百姓的哭声，传不到天子案前。
+
+do Scenario.show_background("01.02.饥民求告", "scene")
+州郡之间，官吏多昏庸怯懦。遇灾不知赈济，遇乱只会驱赶，仓廪紧闭，租税照催。乡野豪强趁势兼并田地，饥民求告无门。
+于是田亩荒芜，村舍空寂。百姓携老扶幼，背井离乡，从官道走到山道，从一县逃到一郡，只盼前方还有一处能让人活下去的地方。
+
+do Scenario.show_background("01.03.流民上山", "scene")
+冀州巨鹿一带，流民渐多。山下偶有传言，说太行东麓有座道观，观中或许有粮、有药。
+乱世之中，哪怕只是半句传闻，也足以让将死之人望向山路。
+
+do Scenario.show_background("01.04.南华观远景", "morning")
+巨鹿西去百余里，太行东麓，有一座南华观。张角幼年采药时偶入此境，之后拜入南华门下，在此修行十数载。
+
+do Scenario.show_background("01.05.南华观山门", "morning")
+do Scenario.show_avatar(CharacterKind.REFUGEE, -0.6, "pleading")
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.6, "calm")
+山门外，一名衣衫破烂的流民跪在石阶下，额头磕出血痕。
+流民: 仙姑，求求你，给口吃的吧。我三日没见米了，孩子还在山下等着。
+小师妹: 这位大哥，你昨日已来过一回，先别磕了……师尊吩咐过，观中存粮不能私开。
+流民: 只要半碗，半碗也行。我若能活，来世结草衔环也报。
+小师妹: 我做不了主。你……还是快些下山吧，别在这里耗尽了力气。
+小师妹垂下眼，迟疑片刻，还是转身合上山门。流民仍跪在门外，声音渐低。
+do Scenario.hide_avatar(CharacterKind.REFUGEE)
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "concerned")
+张角: 师妹。
+小师妹: 师兄。
+张角: 观中尚有余粮，真的不能救他吗？
+小师妹: 师尊只这样交代，我也不敢擅自开仓。
+张角: 师尊可有说过为何不可开仓救人？
+小师妹: 这……我也不知道……
+张角: 可今日不救，他便可能死在门外。
+小师妹: 师兄，我只是奉命守门，你别为难我了……
+do Scenario.hide_avatar(CharacterKind.JUNIOR_SISTER)
+张角望向山门，门外风声呜咽，像远处无数饥民的哭声。
+
+=> nanhua_first_battle
+
+~ nanhua_first_battle
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.06.山谷修行", "scene")
+观中静室。南华仙人坐在石桌前，桌上隐有风雷云水之象。
+南华仙人: 角儿，坐。
+张角: 是，师尊。
+南华仙人: 今日试你近来修行。心要静，手要稳。
+剧情战：南华试牌。
+
+do Scenario.start_battle("chapter_01_nanhua_basic")
+
+=> after_nanhua_basic_battle
+
+~ after_nanhua_basic_battle
+do Scenario.hide_all_avatars()
+do Scenario.show_background_immediately("01.07.修行结束", "scene")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "concerned")
+do Scenario.show_avatar(CharacterKind.NANHUA_IMMORTAL, 0.45, "calm")
+
+南华仙人: 这一局，你输了。
+张角: 弟子修行不精。
+南华仙人: 你不是输在牌理。几次该断不断，该进不进，像是心里另有一局。
+张角: 弟子惭愧。
+南华仙人: 可有心事？
+张角: 弟子不敢。
+南华仙人: 不敢说，便是有。修道之人，若连自己一念都看不清，术法越深，迷障越重。
+张角: 请师尊教诲。
+南华仙人: 你根基已稳，今日便传你幻术。幻术不是遮人耳目，而是借真假之变，照见人心之动。
+
+=> nanhua_illusion_lesson
+
+~ nanhua_illusion_lesson
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.08.传授幻术", "scene")
+南华并指轻点，一缕符光落入张角眉心。四周气息倏然一滞，棋案、灯火、山门都在张角眼底晃出重影，真假难分。
+张角获得技能：幻术。
+幻术：将自己随机一张非王手牌变成万能牌。
+万能牌：与其他牌一起打出时，可以替代任意非王点数。
+南华仙人: 再来一局。这一次，莫只顾着硬拼。你要看清对手看见了什么，也要看清自己想藏什么。
+张角: 弟子领命。
+南华仙人: 记住，术法只是手段。你若只想着赢，那还是输。
+剧情战：南华再试牌。
+do Scenario.start_battle("chapter_01_nanhua_illusion")
+
+=> after_nanhua_illusion_battle
+
+~ after_nanhua_illusion_battle
+do Scenario.show_background_immediately("01.07.修行结束", "scene")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "concerned")
+do Scenario.show_avatar(CharacterKind.NANHUA_IMMORTAL, 0.45, "calm")
+南华仙人: 这一次，你牌路明了些，可心事仍在。
+张角: 弟子以幻术遮掩，仍瞒不过师尊。
+南华仙人: 幻术能惑人眼，不能欺己心。说吧。
+张角: 师尊，门外那人，真的不能救吗？
+南华仙人: 一人将死，你救他，是善。
+张角: 既是善，为何不可？
+南华仙人: 因为世间苦海，不止一人。你今日开仓救他，明日千人叩门。粮有尽时，人心无尽时。到那时，你救谁，不救谁？
+张角: 弟子不知道。
+南华仙人: 不知道，便该顺天而行。
+张角: 可若所谓天意，就是让人饿死在我眼前，弟子不愿顺。
+南华仙人: 你以为这是慈悲？
+张角: 弟子只知，不能因救不了天下，便连眼前之人也不救。
+南华仙人: 好。那你便亲自看一看。
+
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.09.南华指山幻境", "scene")
+南华虚空一指，符牌飞散如星，山门、石阶与人声在光影中层层错位。
+
+=> illusion_open_gate
+
+~ illusion_open_gate
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.05.南华观山门", "illusion")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "concerned")
+张角眼前一晃，再定神时，已回到南华观山门前。身侧空无一人，师尊的声音却从雾中传来。
+南华仙人: 我可以准你救人，但你要承担救人的后果。
+张角: 若有后果，弟子愿担。
+do Scenario.show_avatar(CharacterKind.REFUGEE, -0.65, "pleading")
+张角推开山门，扶起流民，将一碗米粥递到他手中。
+流民: 多谢仙长，多谢仙长！你救了我的命！
+张角: 慢些吃。山路难走，稍后我再给你些干粮，带回去给孩子。
+do Scenario.hide_avatar(CharacterKind.REFUGEE)
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.65, "worried")
+小师妹: 师兄，你开了山门，师尊那边……不会允的。
+张角: 师尊……已经允了。
+小师妹: 真的吗？那太好了！
+流民捧着粥碗痛哭，张角神色稍缓。远处雾气流动，时间在幻境中飞快流逝。
+
+=> refugee_riot
+
+~ refugee_riot
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.02.饥民求告", "crowded")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "determined")
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.45, "worried")
+数日后。南华观山门前挤满饥民。有人抱着孩子，有人扶着病母，有人跪在地上磕头。
+do Scenario.hide_avatar(CharacterKind.JUNIOR_SISTER)
+do Scenario.show_avatar(CharacterKind.REFUGEE_A, 0.45, "pleading")
+饥民甲: 仙长，我听说这里有粮！
+do Scenario.hide_avatar(CharacterKind.REFUGEE_A)
+do Scenario.show_avatar(CharacterKind.REFUGEE_B, 0.45, "weak")
+饥民乙: 先救我娘，她快不行了！
+do Scenario.hide_avatar(CharacterKind.REFUGEE_B)
+do Scenario.show_avatar(CharacterKind.REFUGEE, 0.45, "angry")
+饥民丙: 凭什么他有两碗？我家也有人要死！
+do Scenario.hide_avatar(CharacterKind.REFUGEE)
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.45, "worried")
+小师妹: 师兄，粮仓只剩三成了。
+张角: 先给老弱，再给病者。能走的，领干粮下山，不可久留。
+小师妹: 师兄，他们已经等不及了。
+张角: 我来稳住他们。
+人群中争执渐起。有人伸手抢粮，有人推倒药筐，有孩童哭声被乱声淹没。
+张角: 诸位莫抢！粮食会分，但若乱起来，谁也活不了！
+do Scenario.hide_avatar(CharacterKind.JUNIOR_SISTER)
+do Scenario.show_avatar(CharacterKind.REFUGEE_A, 0.45, "angry")
+饥民甲: 你说得轻巧！我家孩子等不到明日！
+do Scenario.hide_avatar(CharacterKind.REFUGEE_A)
+do Scenario.show_avatar(CharacterKind.REFUGEE_B, 0.45, "angry")
+饥民乙: 他是仙人，他一定还藏着粮！
+do Scenario.hide_avatar(CharacterKind.REFUGEE_B)
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.45, "alarmed")
+小师妹: 师兄，小心！
+剧情战：饥民乱潮。
+do Scenario.start_battle("chapter_01_refugee_riot")
+
+=> after_refugee_riot_battle
+
+~ after_refugee_riot_battle
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.02.饥民求告", "crowded")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "determined")
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.45, "worried")
+张角以符水镇住混乱，又亲手扶起被挤倒的老人。人群暂时安静下来，但每个人眼中仍有饥饿与恐惧。
+张角: 今日先到这里。观中粮食有限，我会想办法。
+小师妹: 可我们还能想什么办法呢？
+张角: 下山采药，换粮。或去郡中求赈。
+小师妹: 若郡中有赈粮，他们何必走到这里？
+张角: 那便再想别的办法。
+小师妹: 师兄，你救下了最初那个人。可现在，所有人都把活路望在你身上。
+张角: 我知道。
+张角回头望向粮仓。仓门半开，米袋已空了一排。
+
+=> bandit_raid
+
+~ bandit_raid
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.05.南华观山门", "storm_night")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "alarmed")
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.55, "worried")
+又数日后，夜。山雨欲来，南华观外火光摇晃。几个披蓑戴笠的男人混在流民中靠近山门。
+南华观有粮、有药、有道术的消息，随饥民的脚步传得越来越远。来求活路的人越来越多，来夺活路的人也来了。
+山门被撞开。强盗持刀冲入，翻箱倒柜。几个流民惊叫逃散。
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, -0.6, "hostile")
+强盗首领: 搜！粮、药、金银、法器，一个都别落下！
+小师妹: 这里是南华观，你们不能乱闯！
+强盗首领: 清修？外头饿死人，你们在山里藏粮，这叫清修？
+小师妹望见偏殿方向也有火光，忙抓起门闩，挡在通往偏殿的廊口。
+强盗首领: 先拦住这个会法术的！其余人去偏殿，搜秘藏！
+张角: 不许过去。
+强盗首领: 你开门救了一群饿鬼，也给我们开了路。如今倒怪我进门？
+小师妹: 这里不许进。
+强盗首领挥刀劈断门闩，反手将小师妹推入偏殿阴影。数名强盗扑向张角，火把与刀光挡住去路。
+张角: 师妹！
+剧情战：劫观强盗。
+战斗对手：劫观山匪。
+教学目标：炸弹、王炸、关键回合压制。
+强盗首领: 仙长，想过去？先看你有没有命。
+张角: 让开。
+do Scenario.start_battle("chapter_01_bandit_raid")
+
+=> after_bandit_raid_battle
+
+~ after_bandit_raid_battle
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.05.南华观山门", "storm_night")
+强盗被击退，火把滚落在雨水里。几个山匪从偏殿后门逃入雨幕。张角冲过满地碎瓦，直奔偏殿。
+do Scenario.hide_all_avatars()
+偏殿廊下，灯笼坠地，雨水沿石阶漫过血迹。小师妹倒在门槛旁，胸前衣襟已被染透，手里还攥着半截断开的门闩。
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "shaken")
+张角: 师妹？
+无人应声。
+张角: 师妹，醒醒。
+张角跪在她身旁，伸手去探她的鼻息。指尖只碰到冰冷的雨水。
+张角掌心亮起符光，又一点点暗下去。粮仓被翻空，药柜倾倒，观中哭声、雨声、火声混成一片。
+幻境骤然破碎。雨声止息，火光熄灭。张角回到静室，指尖没有血，眼前小师妹安然站在一旁。
+
+=> after_illusion
+
+~ after_illusion
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.07.修行结束", "scene")
+do Scenario.show_avatar(CharacterKind.NANHUA_IMMORTAL, 0.6, "calm")
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, -0.6, "normal")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "shaken")
+静室灯火如初。南华仙人仍坐在案前，仿佛从未离席。
+小师妹: 师兄？
+张角: 你没事？
+小师妹: 我一直在这里。
+南华仙人: 之前的一切只是我为你开启的一幕幻境，幻境之中，你开门救人。你可后悔？
+张角: 我后悔自己没有办法。
+南华仙人: 不后悔救人？
+张角: 不后悔。
+南华仙人: 你救了一人，引来百人。你分一仓粮，引来一场乱。你护住饥民，却护不住山门。如此，仍不后悔？
+张角: 若我不开门，最初那人便死了。
+南华仙人: 人各有命。
+张角: 若命数只许百姓饿死，那这样的命数，弟子不能服。
+南华仙人: 你还没有答案。
+张角: 弟子知道。
+张角: 若人人都因没有答案而闭门，天下便只剩饿殍。弟子救不了一世，至少不能闭门看着眼前之人死去。救不了万人，便先从一人开始。若有代价，弟子愿担。
+南华仙人: 愿担二字，说来容易。
+张角: 弟子已经看见了。它不容易。
+
+=> final_trial
+
+~ final_trial
+南华将散落的符牌重新拢回案上。牌面光华流转，隐约映出山下流民、空仓、火光与张角的背影。
+南华仙人: 那便再下一局。此局不问胜负，只问你心。
+南华仙人: 天道如牌局，强弱有序，先后有定。你若执意逆序而行，便会满盘皆乱。
+张角: 若牌局中没有百姓活路，弟子便另寻一条活路。
+南华仙人: 你凭什么？
+张角: 凭我见过他们跪在山门前。
+剧情战：南华问心。
+do Scenario.start_battle("chapter_01_nanhua_heart")
+
+=> after_nanhua_heart_battle
+
+~ after_nanhua_heart_battle
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.07.修行结束", "scene")
+do Scenario.show_avatar(CharacterKind.NANHUA_IMMORTAL, 0.6, "calm")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.6, "normal")
+最后一张符牌落下。案上光华散尽，南华沉默良久，终于轻叹。
+南华仙人: 你破的不是牌局，是自己的惧意。
+张角: 弟子仍怕。
+南华仙人: 怕，才知慎重。痛，才知众生。若你毫无惧意地下山，我不会传你此书。
+do Scenario.show_item("taiping_essentials", "glow")
+南华从袖中取出一卷古书。书页无风自翻，隐现金色符文。
+南华仙人: 此为《太平要术》。它能治病救人，也能聚众成势；能安民，也能乱世。
+张角: 弟子谨记。
+南华仙人: 救世之人，未必会被天下理解。你救下的人会敬你，失去的人也会恨你。你若下山，便再不是观中弟子，而是乱世因果中人。
+张角: 弟子愿入此因果。
+南华仙人: 去吧，去下山寻找你的答案。
+
+=> descend_mountain
+
+~ descend_mountain
+do Scenario.hide_item()
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.05.南华观山门", "morning_clear")
+清晨。山门外雾气渐散。张角背负行囊，怀中藏着《太平要术》，向南华与小师妹行礼。
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.6, "resolved")
+do Scenario.show_avatar(CharacterKind.JUNIOR_SISTER, 0.6, "worried")
+小师妹: 师兄，你真的要下山？
+张角: 我想先去救眼前的人。
+小师妹: 若又像幻境那样呢？
+张角: 那我便记住幻境里的痛，继续找答案。
+张角回望南华观。山门缓缓合上，铜铃轻响。山道尽头，冀州平原的风尘隐隐升起。
+张角没有在南华观中找到救世的答案。他只带走了一卷书，一身道袍，和一个不肯闭门的念头。
+山下，便是巨鹿。
+do Scenario.hide_all_avatars()
+do Scenario.load_dialogue("chapter_02_julu")
+=> END

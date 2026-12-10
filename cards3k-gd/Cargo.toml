@@ -1,0 +1,24 @@
+[package]
+name = "cards3k-gd"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "cards3k_gd"
+crate-type = ["cdylib"]
+
+[features]
+model-duels = ["dep:training", "dep:tch", "dep:safetensors"]
+
+[dependencies]
+training = { path = "../training", optional = true }
+tch = { workspace = true, optional = true }
+safetensors = { version = "0.3.3", optional = true }
+cards3k-rs = { workspace = true }
+godot = { workspace = true }
+rand_chacha = { workspace = true }
+rand_core = { workspace = true }
+rand = { workspace = true }
+rmp-serde = { workspace = true }
+serde = { workspace = true }
+serde-big-array = "0.5"

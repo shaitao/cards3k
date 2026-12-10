@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bxa6u253wa4ij"]
+
+[ext_resource type="PackedScene" uid="uid://dc1jl3pmae6vi" path="res://scenes/popout/PopoutContainer.tscn" id="1_base"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://uqq7acpr0yuv" path="res://scripts/save/save_screen.gd" id="3_script"]
+[ext_resource type="PackedScene" uid="uid://c2p7ajxiw1nnr" path="res://scenes/save/SaveCard.tscn" id="4_card"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.02, 0.018, 0.015, 0.86)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SaveScreen" unique_id=1982627904 node_paths=PackedStringArray("scroll_container", "cards_container") instance=ExtResource("1_base")]
+theme = ExtResource("2_theme")
+script = ExtResource("3_script")
+scroll_container = NodePath("Center/Content/Panel/Margin/Layout/Scroll")
+cards_container = NodePath("Center/Content/Panel/Margin/Layout/Scroll/List")
+
+[node name="Content" parent="Center" parent_id_path=PackedInt32Array(1781637335) index="0" unique_id=565319617]
+custom_minimum_size = Vector2(640, 680)
+
+[node name="Panel" type="PanelContainer" parent="Center/Content" index="0" unique_id=551683619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Center/Content/Panel" index="0" unique_id=2078854693]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Layout" type="VBoxContainer" parent="Center/Content/Panel/Margin" index="0" unique_id=1284801156]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Center/Content/Panel/Margin/Layout" index="0" unique_id=576879787]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 26
+text = "保存"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Content/Panel/Margin/Layout" index="1" unique_id=1005441654]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"SaverScrollContainer"
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Center/Content/Panel/Margin/Layout/Scroll" index="0" unique_id=185554756]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ManualSaveCard1" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="0" unique_id=1512828374 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard2" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="1" unique_id=1077508072 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard3" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="2" unique_id=2116478432 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard4" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="3" unique_id=708762610 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard5" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="4" unique_id=1585616271 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard6" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="5" instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard7" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="6" instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard8" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="7" instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard9" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="8" instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ManualSaveCard10" parent="Center/Content/Panel/Margin/Layout/Scroll/List" index="9" instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" parent="Center/Content" index="1" unique_id=783100030]
+offset_left = -32.0
+offset_top = -30.0
+offset_right = 48.0
+offset_bottom = 35.0

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://l3gfa5fyvexe"]
+
+[ext_resource type="Script" uid="uid://rm0c3vdmy7pf" path="res://scripts/battle/skill_slot.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="1_w05qv"]
+[ext_resource type="Texture2D" uid="uid://bx1pvkgri8y3n" path="res://images/skill/pannel/empty.webp" id="1_yo5f6"]
+[ext_resource type="Texture2D" uid="uid://cjvdlge1cf31g" path="res://images/skill/pannel/filled.webp" id="2_sbhmx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yo5f6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w05qv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(0, 0, 0, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="SkillSlot" type="PanelContainer" unique_id=1000718689 node_paths=PackedStringArray("icon", "name_label", "name_button")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme = ExtResource("1_w05qv")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_yo5f6")
+script = ExtResource("1_script")
+icon = NodePath("MarginContainer/HBoxContainer/Icons/Icon")
+name_label = NodePath("MarginContainer/HBoxContainer/PanelContainer/Label")
+name_button = NodePath("Button")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=617617768]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1581858134]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 32
+
+[node name="Icons" type="CenterContainer" parent="MarginContainer/HBoxContainer" unique_id=1246015928]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Empty" type="TextureRect" parent="MarginContainer/HBoxContainer/Icons" unique_id=623642132]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_yo5f6")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer/Icons" unique_id=618946241]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("2_sbhmx")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=288608318]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_w05qv")
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/PanelContainer" unique_id=437496269]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "空"
+
+[node name="Button" type="Button" parent="." unique_id=233422374]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_hover")
+disabled = true

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b0oyk2vkdbewm" path="res://scripts/novel/avatar.gd" id="1_avatar"]
+
+[node name="Avatar" type="Node2D" node_paths=PackedStringArray("sprite")]
+modulate = Color(1, 1, 1, 0)
+script = ExtResource("1_avatar")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
