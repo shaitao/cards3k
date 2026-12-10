@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cdh4owv30e1ex"
+path="res://.godot/imported/battle_tutorial_01.dialogue-99d20f8b1623b51efba22304c6db78b2.tres"
+
+[deps]
+
+source_file="res://dialogues/battle_tutorial_01.dialogue"
+dest_files=["res://.godot/imported/battle_tutorial_01.dialogue-99d20f8b1623b51efba22304c6db78b2.tres"]
+
+[params]
+
+defaults=true

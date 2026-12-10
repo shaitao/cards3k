@@ -1,0 +1,15 @@
+[workspace]
+members = ["cards3k-rs", "cards3k-gd", "training"]
+default-members = ["cards3k-rs", "cards3k-gd"]
+resolver = "3"
+
+[workspace.dependencies]
+cards3k-rs = { path = "cards3k-rs" }
+godot = { version = "0.5.3", features = ["api-4-6"] }
+rand_chacha = "0.10.0"
+rand_core = "0.10.1"
+rand = "0.10.1"
+rmp-serde = "1"
+serde = { version = "1", features = ["derive"] }
+tch = "0.27"
+thiserror = "2.0.18"

@@ -1,0 +1,53 @@
+# Editor and OS files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+__pycache__/
+
+# Local source materials and one-off asset tools
+/物料/
+/剧本/
+/tools/clean_ui_outer_fringe.py
+/tools/denoise_fantasy_ui_assets.py
+/tools/generate_popout_svg_v1.cjs
+/tools/magic_wand_chroma_key.py
+/tools/redraw_clean_panel.py
+/tools/try_ui_defringe_methods.py
+/tools
+
+# Experiment output; release weights live in cards3k-gd/models/
+/output/
+
+# Temporary files, logs and build output
+/tmp/
+/logs/
+*.log
+target/
+rust-project.json
+
+# Godot import cache, native libraries and export templates
+.godot/
+/godot/.import/
+/godot/imported/
+/godot/*.translation
+/godot/extension_api.json
+/godot/bin/
+/godot/export.cfg
+/godot/export_presets.cfg
+/godot/android/
+export_templates/
+*.tpz
+
+# Exported games
+/build/
+/dist/
+/exports/
+/godot/build/
+/godot/builds/
+/godot/exports/
+*.pck
+*.apk
+*.aab

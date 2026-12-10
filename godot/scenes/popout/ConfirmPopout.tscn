@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bqvopjgk8vc07"]
+
+[ext_resource type="PackedScene" uid="uid://dc1jl3pmae6vi" path="res://scenes/popout/PopoutContainer.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://clxti3mw3wv8u" path="res://scripts/popout/confirm_popout.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="3_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.02, 0.018, 0.015, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ConfirmPopout" unique_id=1306755111 node_paths=PackedStringArray("message_label", "confirm_button", "cancel_button") instance=ExtResource("1_base")]
+theme = ExtResource("3_theme")
+script = ExtResource("2_script")
+message_label = NodePath("Center/Content/Panel/Margin/Layout/MessageLabel")
+confirm_button = NodePath("Center/Content/Panel/Margin/Layout/Buttons/ConfirmButton")
+cancel_button = NodePath("Center/Content/Panel/Margin/Layout/Buttons/CancelButton")
+
+[node name="Content" parent="Center" parent_id_path=PackedInt32Array(1781637335) index="0" unique_id=565319617]
+custom_minimum_size = Vector2(460, 220)
+
+[node name="Panel" type="PanelContainer" parent="Center/Content" index="0" unique_id=1842945097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Center/Content/Panel" index="0" unique_id=622907355]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 28
+
+[node name="Layout" type="VBoxContainer" parent="Center/Content/Panel/Margin" index="0" unique_id=367957125]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="MessageLabel" type="Label" parent="Center/Content/Panel/Margin/Layout" index="0" unique_id=1228827272]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.96, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 24
+text = "确认？？"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Content/Panel/Margin/Layout" index="1" unique_id=288210034]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="Center/Content/Panel/Margin/Layout/Buttons" index="0" unique_id=1099808623]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+focus_mode = 0
+text = "确认"
+
+[node name="CancelButton" type="Button" parent="Center/Content/Panel/Margin/Layout/Buttons" index="1" unique_id=1631214743]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+focus_mode = 0
+text = "取消"
+
+[node name="CloseButton" parent="Center/Content" index="1" unique_id=783100030]
+visible = false
+offset_left = -38.0
+offset_bottom = 38.0

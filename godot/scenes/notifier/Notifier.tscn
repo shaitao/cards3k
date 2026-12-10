@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://vfbclx4cshis"]
+
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="1_isa00"]
+[ext_resource type="Script" uid="uid://biur1e0cg5ud0" path="res://scripts/notifier/notifier.gd" id="1_notifier"]
+[ext_resource type="Script" uid="uid://cpgt21xpurgh8" path="res://scripts/transition/async_fade.gd" id="2_async_fade"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0, 0, 0, 0.68)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Notifier" type="Control" unique_id=1384235588 node_paths=PackedStringArray("panel", "message_label", "panel_fade", "label_fade")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_isa00")
+script = ExtResource("1_notifier")
+panel = NodePath("Panel")
+message_label = NodePath("Panel/MessageLabel")
+panel_fade = NodePath("PanelFade")
+label_fade = NodePath("LabelFade")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1112143561]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -32.0
+offset_right = 180.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MessageLabel" type="Label" parent="Panel" unique_id=337647242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "通知"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelFade" type="Node" parent="." unique_id=472804456 node_paths=PackedStringArray("faded_node")]
+script = ExtResource("2_async_fade")
+faded_node = NodePath("../Panel")
+
+[node name="LabelFade" type="Node" parent="." unique_id=1838696757 node_paths=PackedStringArray("faded_node")]
+script = ExtResource("2_async_fade")
+faded_node = NodePath("../Panel/MessageLabel")
+default_duration = 0.08

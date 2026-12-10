@@ -1,0 +1,414 @@
+# 第二章：巨鹿施粥
+
+~ start
+do Scenario.hide_all_avatars()
+do Scenario.hide_item()
+# TODO asset placeholder: 缺少“第二章开场_巨鹿灾民/巨鹿城外”背景，暂用 01.03.流民上山。
+do Scenario.show_background("01.03.流民上山", "julu_outskirts")
+张角离开南华观，沿太行山道东行，数日后抵达巨鹿。
+山下并没有他想象中的答案，只有更近的哭声。
+# TODO asset placeholder: 缺少“巨鹿城外灾民”背景，暂用 01.02.饥民求告。
+do Scenario.show_background("01.02.饥民求告", "julu_gate")
+巨鹿城外，荒草伏地。城门半闭，官兵持矛把守，门外聚着成片灾民。有人蜷在沟旁咳血，有人抱着空碗，有人将草根塞进孩子嘴里。
+do Scenario.show_avatar(CharacterKind.REFUGEE, 0.55, "weak")
+灾民老妇: 行行好，给口热水也成。我孙儿烧了一夜，再不救就醒不过来了。
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "concerned")
+张角停在城外，望向紧闭的城门。怀中的《太平要术》微微发热。
+张角: 师尊，弟子仍没有答案。
+张角俯身扶起路边病童，将符水送到孩子唇边。
+张角: 但眼前之人，不能不救。
+
+=> julu_porridge_shed
+
+~ julu_porridge_shed
+do Scenario.hide_all_avatars()
+# TODO asset placeholder: 缺少“城外粥棚”背景，暂用 01.02.饥民求告。
+do Scenario.show_background("01.02.饥民求告", "porridge_shed")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "determined")
+do Scenario.show_avatar(CharacterKind.REFUGEE, 0.55, "weak")
+城外空地上，张角支起粥棚。几口旧锅架在土灶上，白粥翻滚。灾民排成歪斜的长队，饥饿让队伍时而骚动。
+张角: 老人、孩子、病者先来。能走的，稍后领干粮，不要挤。
+灾民老妇: 仙长，你真不要钱？
+张角: 不要钱。先把粥喝了。
+灾民老妇: 这年头，竟还有人不要钱施粥……
+# TODO asset placeholder: 缺少“官差头目/官差恶役”头像，暂用强盗首领。
+do Scenario.hide_avatar(CharacterKind.REFUGEE)
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.55, "hostile")
+几个官差推开灾民，踢翻路边的药筐。
+官差头目: 谁准你在城外聚众施粥的？
+张角: 城外有灾民，城中有官仓。若官府肯开仓，我便不用在此处施粥。
+官差头目: 大胆！想继续摆粥棚也行。刺史府近来收赈灾税，你懂规矩，便没人为难你。
+张角: 赈灾也要收税？
+官差头目: 不交？那就是妖言惑众，聚民生乱。
+官差拔刀，灾民惊散。张角抬手护住身后的粥锅。
+张角: 粥不能停，人也不能抓。
+剧情战：官差恶役。
+战斗对手：官差恶役。
+教学目标：第二章开场战，承接第一章基础牌型，加入敌方干扰与护民目标。
+官差头目: 既然不懂规矩，就把锅砸了，人也一并带走！
+# TODO battle placeholder: 先复用标准战斗；后续替换为“官差恶役”专用战斗配置。
+do Scenario.start_battle("chapter_02_official_thugs")
+
+=> after_official_thugs
+
+~ after_official_thugs
+do Scenario.hide_all_avatars()
+do Scenario.show_background_immediately("01.02.饥民求告", "porridge_shed")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "determined")
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.55, "hostile")
+官差倒在泥地里，刀棍散落。张角没有追击，只将被踢翻的药筐扶正。
+官差头目: 你敢打官差……你这是目无王法，你等着，刺史府不会放过你！
+do Scenario.hide_avatar(CharacterKind.BANDIT_LEADER)
+do Scenario.show_avatar(CharacterKind.REFUGEE_B, 0.55, "worried")
+官差狼狈退去。灾民重新聚到粥棚前，声音压得很低。
+灾民乙: 仙长，你快走吧，你打了官差，官府不会放过你的。
+张角: 巨鹿现在这样，朝廷没有拨赈灾粮过来？
+灾民乙: 仙长，怎么没有？最近城外进来了好几批粮车，就是往赵府后门去的。
+张角: 赵府？
+灾民乙: 就是刺史大人赵庸的府邸，别说是我说的。城里人都知道，可谁敢问。
+张角望向巨鹿城内。人群边缘，一名红黑劲装的女剑客短暂停步，看了一眼粥棚，又很快移开视线。
+玩家主视觉切换：苏绫线。
+
+=> su_ling_at_shed
+
+~ su_ling_at_shed
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.02.饥民求告", "porridge_shed")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "cold")
+do Scenario.show_avatar(CharacterKind.REFUGEE, 0.55, "normal")
+苏绫立在粥棚外，斗笠压低，长剑藏在披风下。她看着张角给病童换药，神色冷淡。
+苏绫: 乱世里装神弄鬼的人，倒是越来越会挑地方。
+灾民妇人: 姑娘，你也是来领粥的？
+苏绫: 我找人。
+灾民妇人: 找谁？
+苏绫: 近来可有外地来逃难的女子经过这里？
+灾民妇人脸色一变，低头看了看四周。
+灾民妇人: 这几日逃难来的姑娘不少。可前几日，我看见赵府家奴拖了几个姑娘进城，其中一个口音不像本地人，袖口绣着云纹，被拖走时一直喊姐姐。
+苏绫指节收紧，转身望向城门。
+苏绫: 赵府在哪？
+
+=> zhao_mansion_night
+
+~ zhao_mansion_night
+do Scenario.hide_all_avatars()
+# TODO asset placeholder: 缺少“赵府夜景/赵府后院”背景，暂用 01.05.南华观山门 的夜间变体。
+do Scenario.show_background("01.05.南华观山门", "zhao_mansion_night")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "alert")
+夜。巨鹿城中宵禁，街巷空寂。赵府高墙内灯火通明，后院有女子低泣声隐约传出。
+苏绫翻过墙头，落在阴影里。她避开巡夜家奴，沿廊下摸向后院。
+do Scenario.show_avatar(CharacterKind.REFUGEE_B, 0.55, "weak")
+被关女子: 放我回去……我姐姐还在城外等我。
+# TODO asset placeholder: 缺少“赵府私兵”头像，暂用强盗首领。
+do Scenario.hide_avatar(CharacterKind.REFUGEE_B)
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.55, "hostile")
+赵府私兵: 闭嘴。进了赵府，还想出去？
+苏绫: 果然在这里。
+剧情战：赵府巡夜私兵。
+战斗对手：赵府巡夜私兵。
+教学目标：苏绫线第一战，表现快速突围与单点击破。
+赵府私兵: 什么人？
+苏绫: 问你们索命的人。
+# TODO battle placeholder: 当前仍是标准张角战斗；后续替换为苏绫可控战斗和赵府巡夜私兵配置。
+do Scenario.start_battle("chapter_02_zhao_patrol")
+
+=> after_zhao_patrol
+
+~ after_zhao_patrol
+do Scenario.hide_all_avatars()
+do Scenario.show_background_immediately("01.05.南华观山门", "zhao_mansion_night")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "alert")
+do Scenario.show_avatar(CharacterKind.REFUGEE_B, 0.55, "weak")
+苏绫收剑，斩断门锁。几名女子跌跌撞撞逃出，苏绫一一看了她们的长相，神色一点点沉下去。
+被关女子: 多谢姑娘，多谢姑娘！
+苏绫: 这里有没有一个叫苏沁的姑娘？年纪十五六，左腕有一道旧伤，身上带半块云纹玉坠。
+被关女子: 我不知道。但前几日，赵府确实转走过一个并州来的小姑娘。她一直喊姐姐，后来被带去见赵庸的亲信鲁管事那里。
+苏绫: 鲁管事？
+被关女子: 对，鲁管事负责替赵庸管后门的车马。
+屋檐阴影里，一支袖箭悄无声息射向苏绫后心。
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "determined")
+张角: 小心。
+符光一闪，袖箭在半空炸裂。张角从廊外快步而入，抬手将另一名偷袭私兵震退。
+苏绫: 你是粥棚那个道士？
+张角: 我追着粮车到赵府后门，听见这里有打斗。
+苏绫: 查粮还能顺手救人？
+张角: 这里关着的也是人。
+苏绫: 少装慈悲。我方才见几辆粮车往西库去了。赵府后门那条巷子能绕过去。
+张角: 多谢。
+张角看了一眼被救女子，又望向远处火光。
+张角: 她们若能走，东墙外有粥棚的人接应。
+苏绫: 你在教我做事？
+张角: 只是提醒。
+苏绫: 管好你的粮。
+张角匆匆离去。苏绫望着他的背影，轻轻皱眉。
+苏绫: 招摇撞骗，也有几分本事。
+
+=> false_clue
+
+~ false_clue
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.05.南华观山门", "zhao_mansion_side_yard")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "cold")
+# TODO asset placeholder: 缺少“鲁管事”头像，暂用强盗首领。
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.55, "nervous")
+赵府偏院。鲁管事提着灯笼，带几名私兵急匆匆穿过廊下。
+鲁管事: 都看紧些。刺史说了，那苏家余孽若敢来，便让她有来无回。
+苏绫从屋脊跃下，剑锋抵住鲁管事咽喉。
+苏绫: 苏沁在哪？
+鲁管事: 女侠饶命，我不知道什么苏沁。
+苏绫: 并州来的少女，云纹玉坠，左腕有伤。
+鲁管事: 密室……赵府北院密室。她被关在那里。
+苏绫: 若敢骗我，你会死得很慢。
+鲁管事: 不敢，不敢。
+苏绫收剑离去。鲁管事跪在地上，脸上的惊恐一点点变成冷笑。
+鲁管事: 上钩了。
+
+=> zhao_secret_room
+
+~ zhao_secret_room
+do Scenario.hide_all_avatars()
+# TODO asset placeholder: 缺少“赵府密室”背景，暂用 01.06.山谷修行。
+do Scenario.show_background("01.06.山谷修行", "zhao_secret_room")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "alert")
+# TODO asset placeholder: 缺少“赵庸”头像，暂用强盗首领。
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.55, "hostile")
+赵府北院。密室石门半开，里面没有哭声，只有一盏孤灯。
+苏绫踏入密室，看见桌上摆着半块云纹玉坠。
+苏绫: 苏沁？
+石门轰然落下。四周暗格开启，弩箭与刀光同时逼近。
+赵庸: 苏绫，苏家满门被诛，你倒真能逃。
+苏绫: 赵庸。
+赵庸: 我早知道你是逆党苏家的漏网之鱼。你的头，足值三百两赏银。
+苏绫: 我妹妹在哪？
+赵庸: 妹妹？你们这些逆党，倒都爱讲亲情。
+苏绫: 我再问一遍，她在哪？
+赵庸: 想知道？先活下来。
+剧情战：赵府伏兵。
+战斗对手：赵府伏兵。
+教学目标：苏绫线第二战，表现陷阱围杀、受伤突围。
+赵庸: 拿下她。活的最好，死的也值钱。
+苏绫: 挡我者死。
+# TODO battle placeholder: 当前仍是标准张角战斗；后续替换为苏绫可控战斗和伏兵围杀配置。
+do Scenario.start_battle("chapter_02_zhao_ambush")
+
+=> after_zhao_ambush
+
+~ after_zhao_ambush
+do Scenario.hide_all_avatars()
+do Scenario.show_background_immediately("01.06.山谷修行", "zhao_secret_room")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "hurt")
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.55, "hostile")
+苏绫斩退伏兵，却被弩箭擦过肩头。血顺着手臂滴落，剑尖也微微下沉。
+更多私兵从门外涌入，将她围在密室前。
+赵府私兵: 她伤了！围住她！
+苏绫: 让开。
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "determined")
+一道符光从院外飞入，击碎石阶前的弩机。张角踏过乱石，挡在苏绫身侧。
+张角: 她已经受伤了。
+赵府私兵: 又是那个妖道！
+张角: 退下。
+符水化雾，逼退私兵。张角扶住苏绫，带她退入偏院阴影。
+
+=> debate_at_well
+
+~ debate_at_well
+do Scenario.hide_all_avatars()
+# TODO asset placeholder: 缺少“赵府外废井”背景，暂用 01.05.南华观山门。
+do Scenario.show_background("01.05.南华观山门", "abandoned_well")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "hurt")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.45, "concerned")
+赵府外废井旁。苏绫靠着残墙包扎伤口，张角替她递来干净布条。
+苏绫: 我不欠你人情。
+张角: 我不是来讨人情的。
+苏绫: 你到底想做什么？城外施粥，城里查粮，现在又闯赵府。求名？求香火？还是想借灾民成势？
+张角: 都不是。
+苏绫: 那是什么？
+张角: 我想让他们活下去。
+苏绫: 一句话就想救人？
+张角: 所以我开粥棚，查赈灾粮，救被关的人。做得到多少，便先做多少。
+苏绫: 做得到多少？你救了这一棚人，赵庸能抓十棚人泄愤。你查出一车粮，他能藏十车。你今日赢一次，明日死的人只会更多。
+张角: 所以不能只救粥棚，也要把赵庸拉下来。
+苏绫: 拉下一个赵庸，又能如何？
+张角: 至少眼前这些人，能多一条活路。
+苏绫: 你说得像真的一样。
+张角: 我所求不过是人人有饭吃，人人有衣穿。乱世再乱，也不该让百姓连活路都没有。
+苏绫: 太平盛世？
+张角: 是。
+苏绫: 梦话。
+张角: 也许。但若连梦都没有，人便只剩等死。
+苏绫: 我只找我妹妹。别拿你的梦来拦我。
+张角: 你现在伤得很重，不能再独闯赵府。
+苏绫: 你拦得住？
+剧情战：苏绫问剑。
+战斗对手：张角。
+教学目标：苏绫线理念战，玩家控制苏绫，表现苏绫与张角第一次深入碰撞。
+苏绫: 让我看看，你这太平梦，能挡几剑。
+张角: 我不想伤你。
+苏绫: 那就别挡。
+# TODO battle placeholder: 当前仍是标准张角战斗；后续替换为“玩家控制苏绫，对手张角”的理念战。
+do Scenario.start_battle("chapter_02_su_ling_duel")
+
+=> after_su_ling_duel
+
+~ after_su_ling_duel
+do Scenario.hide_all_avatars()
+do Scenario.show_background_immediately("01.05.南华观山门", "abandoned_well")
+do Scenario.show_avatar(CharacterKind.SU_LING, -0.45, "calm")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.45, "calm")
+苏绫的剑停在张角肩前，张角的符光也停在她腕侧。两人都没有再进半寸。
+苏绫: 你果然有几分本事。
+张角: 你也太鲁莽。
+苏绫: 找人本就没有稳妥路。
+张角: 扳倒赵庸，或许能问出更多。
+苏绫: 你有证据？
+张角: 粮车账册、人证、赵府后门车马记录，足够让赵庸无法抵赖。
+苏绫: 那我去找鲁管事。
+张角: 找苏沁的线索？
+苏绫: 他知道赵府把人送去了哪里。
+张角: 我联络被救的人证。明日城外，当众揭罪。
+苏绫: 若你骗我，我会回来杀你。
+张角: 若我骗你，你可以。
+
+=> shed_standoff
+
+~ shed_standoff
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.02.饥民求告", "porridge_shed_dawn")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "determined")
+do Scenario.show_avatar(CharacterKind.REFUGEE_B, 0.55, "worried")
+天色将明。张角在粥棚外安置被救女子与灾民，有人捧着账册，有人按着伤口，神色惊惧。
+被救女子: 仙长，我们若站出来，赵庸会杀了我们的。
+张角: 我会在场。
+被救女子: 你护得住所有人吗？
+张角: 我护不住所有事，但今日不能再让他把你们的声音压下去。
+粥棚外忽然安静下来。灾民纷纷后退，赵府私兵从街口涌入，将粥棚团团围住。
+do Scenario.hide_avatar(CharacterKind.REFUGEE_B)
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.55, "hostile")
+赵庸挟持着苏绫走到人群前。苏绫肩头旧伤又裂开，刀锋抵在她颈侧。
+赵庸: 张角，你是在等她吗？
+
+=> zhao_yong_final
+
+~ zhao_yong_final
+do Scenario.hide_all_avatars()
+do Scenario.show_background("01.02.饥民求告", "porridge_shed_standoff")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "shaken")
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.45, "hostile")
+粥棚前。张角挡在灾民与人证之前，赵庸挟持苏绫，身旁私兵列阵。
+赵庸: 张角，把证据交出来。
+张角: 放了她。
+赵庸: 你没资格谈条件。
+赵庸: 账册、人证、批文，确实能让我掉脑袋。可你想清楚，我倒下了，自会有人补上。
+张角: 赵庸，你私吞赈灾粮，强掳女子，买卖人口，人证物证皆在。今日巨鹿城外的百姓都听得见。
+赵庸: 听得见又如何？他们敢告我？敢进城？敢去洛阳？
+赵庸: 下一个刺史只会更狠，因为他会知道，不能给这些贱民半点开口的机会。
+张角: 你不能永远堵住他们的嘴。
+赵庸: 你还真以为自己在救天下？交出证据，我留她一命。否则，她先死，你身后这些人，一个也跑不了。
+苏绫被刀锋逼得微微仰头，血从旧伤处渗出。
+张角: 苏绫……
+赵庸: 不交？那你所谓太平，今日就从她的血开始。
+do Scenario.hide_avatar(CharacterKind.BANDIT_LEADER)
+do Scenario.show_avatar(CharacterKind.SU_LING, 0.45, "hurt")
+苏绫: 我这一生，只想找到妹妹。用不着你替我选。
+苏绫忽然反手抓住刀背，强行向前一撞。刀锋划破她掌心，她却趁赵庸失衡，撞开了横在颈侧的刀。
+do Scenario.hide_avatar(CharacterKind.SU_LING)
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.45, "hostile")
+赵庸怒极，失衡间反手一刀刺入苏绫腹侧，又将她推下台阶。苏绫踉跄跪倒，血迅速浸透衣襟。私兵同时冲向张角。
+玩家主视觉切换：张角。
+剧情战：赵庸。
+战斗对手：赵庸及赵府死士。
+教学目标：第二章最终战，玩家切回控制张角，表现张角在愤怒与克制之间击败赵庸。
+赵庸: 妖道，你救得了她，救得了这满城贱民吗？
+张角: 我先让你不能再害人。
+# TODO battle placeholder: 先复用标准战斗；后续替换为“赵庸及赵府死士”最终战配置。
+do Scenario.start_battle("chapter_02_zhao_yong")
+
+=> after_zhao_yong
+
+~ after_zhao_yong
+do Scenario.hide_all_avatars()
+do Scenario.show_background_immediately("01.02.饥民求告", "porridge_shed_standoff")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "shaken")
+do Scenario.show_avatar(CharacterKind.SU_LING, 0.45, "hurt")
+赵府死士溃散，赵庸跌坐在台阶下，胸口符光缠绕，动弹不得。张角快步冲到苏绫身旁。
+张角: 苏绫。
+苏绫: 别叫得像我已经死了。
+张角: 我替你止血。
+苏绫: 来不及了。
+张角: 来得及。
+张角掌心亮起符光，却被苏绫按住。
+苏绫: 张角，你那太平盛世……我还是觉得太远。
+张角: 那就活着，亲眼看。
+苏绫: 我怕是看不见了。
+苏绫艰难摸向袖中，将半块云纹玉坠塞进张角掌心，声音越来越轻。
+苏绫: 找到苏沁。若她还活着，让她替我看一眼。
+张角: 看什么？
+苏绫: 看你说的那个……太平盛世。
+张角: 我答应你。
+苏绫: 还有……别告诉她我死得太难看。
+张角: 我知道。
+苏绫: 你不知道。
+苏绫的手从张角腕上滑落。张角掌心的符光照着她的脸，却再也唤不回她的呼吸。
+do Scenario.hide_avatar(CharacterKind.SU_LING)
+do Scenario.show_avatar(CharacterKind.BANDIT_LEADER, 0.45, "hostile")
+赵庸: 哈哈……看见了吗？你救不了。
+张角缓缓抬头。
+赵庸: 今日倒下一个赵庸，明日还会有新的刺史。你揭了我的罪，他们只会更怕，更狠，更早把刀架在百姓脖子上。
+赵庸: 你做的，都是无用功。
+张角: 若一个赵庸倒下还不够……
+张角收紧染血的玉坠。
+张角: 那便让天下人都知道，赵庸可以倒下。
+
+=> open_granary
+
+~ open_granary
+do Scenario.hide_all_avatars()
+# TODO asset placeholder: 缺少“巨鹿官仓/开仓赈粮”背景，暂用 01.02.饥民求告。
+do Scenario.show_background("01.02.饥民求告", "granary")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, -0.45, "resolved")
+do Scenario.show_avatar(CharacterKind.REFUGEE_A, 0.55, "shocked")
+巨鹿官仓前。赵庸罪证被贴在仓门外，灾民围得水泄不通。被救女子与车夫、账房依次站出，指认赵庸私吞赈灾粮、强掳女子、买卖人口。
+灾民甲: 原来粮真的在这里……
+do Scenario.hide_avatar(CharacterKind.REFUGEE_A)
+do Scenario.show_avatar(CharacterKind.REFUGEE, 0.55, "weak")
+灾民老妇: 我儿子就是饿死在仓门外的。
+张角: 开仓。
+仓门被推开，堆积的粮袋显露出来。灾民一阵骚动，又很快在张角的符光前安静下来。
+张角: 老弱病幼先领。各家按人头登记，不许抢，不许藏，不许欺弱。
+do Scenario.hide_avatar(CharacterKind.REFUGEE)
+do Scenario.show_avatar(CharacterKind.REFUGEE_B, 0.55, "worried")
+灾民乙: 仙长，赵庸倒了，朝廷还会再派官来吧？
+张角: 所以不能只等别人来救。
+灾民乙: 那我们能做什么？
+张角: 学会治病，学会护粮，学会相互照看。若恶吏再来，便让他们知道，百姓不是任人宰割的牲畜。
+do Scenario.hide_avatar(CharacterKind.REFUGEE_B)
+do Scenario.show_avatar(CharacterKind.REFUGEE_A, 0.55, "resolved")
+灾民甲: 仙长，我们愿跟着你。
+张角: 我不是仙长。
+do Scenario.hide_avatar(CharacterKind.REFUGEE_A)
+do Scenario.show_avatar(CharacterKind.REFUGEE, 0.55, "calm")
+灾民老妇: 那我们该如何称你？
+张角望向一张张饥瘦的脸，又低头看向掌心的云纹玉坠。
+他想起南华观前跪地求食的流民，想起幻境中倒在雨里的小师妹，想起苏绫临终前那句“太远”。
+张角: 若诸位愿同行，便以太平为名。
+张角抬起头，声音不高，却让粥棚前渐渐安静下来。
+张角: 从今日起，请叫我大贤良师。
+
+=> yellow_scarves_begin
+
+~ yellow_scarves_begin
+do Scenario.hide_all_avatars()
+# TODO asset placeholder: 缺少“黄巾初系”背景，暂用 01.03.流民上山。
+do Scenario.show_background("01.03.流民上山", "yellow_scarves")
+do Scenario.show_avatar(CharacterKind.ZHANG_JUE, 0.0, "resolved")
+黄昏。巨鹿城外，灾民将破旧黄布撕成布条，系在额前、腕上、粮车旁。粥棚仍冒着热气，药锅旁有人开始跟着张角学习辨草药。
+这一日，巨鹿城外多了一群不再只等官府开仓的人。
+他们还不是军，也还不知道前路会有多少血。
+他们只知道，今日有人打开了粮仓，也有人死在了太平盛世到来之前。
+张角独自站在城外土坡上。远处官仓灯火未熄，近处黄布在风里轻动。
+张角: 师尊说，万事皆有定数，要顺天而行。
+风吹起黄巾。张角望着粥棚前渐渐散去的人群，又低头看向掌心残留的血色。
+张角: 可若顺天，便是看着赵庸这样的人一任接一任地来，看着百姓一代接一代地饿死、受辱、流离……
+张角: 那何为天道？
+他将苏绫的云纹玉坠收入怀中。
+张角: 若天道不许他们有活路，弟子便用太平道，为他们另寻一条活路。
+=> END

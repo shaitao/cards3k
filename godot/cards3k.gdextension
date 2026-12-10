@@ -1,0 +1,22 @@
+[configuration]
+
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = "4.6"
+reloadable = true
+
+[libraries]
+
+macos = "res://bin/libcards3k_gd.dylib"
+linux.x86_64 = "res://bin/libcards3k_gd.so"
+windows.x86_64 = "res://bin/cards3k_gd.dll"
+android.debug.arm64 = "res://../target/aarch64-linux-android/debug/libcards3k_gd.so"
+android.release.arm64 = "res://../target/aarch64-linux-android/release/libcards3k_gd.so"
+
+[dependencies]
+
+windows.x86_64 = {
+    "res://bin/c10.dll": "",
+    "res://bin/libiomp5md.dll": "",
+    "res://bin/uv.dll": "",
+    "res://bin/torch_cpu.dll": ""
+}

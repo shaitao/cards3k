@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cns13xry5k6pa"]
+
+[ext_resource type="Script" uid="uid://cp5k7v58kyd8h" path="res://scripts/novel/scenario.gd" id="1_scenario"]
+[ext_resource type="PackedScene" uid="uid://dtbel44kvu0ju" path="res://scenes/novel/VisualNovelBalloon.tscn" id="2_balloon"]
+[ext_resource type="Script" uid="uid://bxqssrb0jcr0o" path="res://scripts/novel/scenario_background.gd" id="4_background"]
+[ext_resource type="Script" uid="uid://dl325ileaj30v" path="res://scripts/novel/scenario_item_display.gd" id="5_item_display"]
+[ext_resource type="PackedScene" path="res://scenes/novel/Avatar.tscn" id="7_avatar"]
+[ext_resource type="PackedScene" uid="uid://ddyiq8w2e1i1y" path="res://scenes/battle/TutorialBattle1.tscn" id="8_battle"]
+[ext_resource type="PackedScene" uid="uid://b4ujp8n0lmpsw" path="res://scenes/battle/TutorialBattle2.tscn" id="9_battle2"]
+[ext_resource type="PackedScene" uid="uid://cse3kia7jsm4o" path="res://scenes/battle/Battle.tscn" id="10_battle"]
+[ext_resource type="PackedScene" uid="uid://bxa6u253wa4ij" path="res://scenes/save/SaveScreen.tscn" id="11_save"]
+[ext_resource type="PackedScene" uid="uid://5gajtda5alb8" path="res://scenes/save/LoadSaveScreen.tscn" id="12_load"]
+[ext_resource type="PackedScene" uid="uid://cnocpwudna5d6" path="res://scenes/transition/DialogueTransition.tscn" id="13_dialogue_transition"]
+
+[node name="Scenario" type="Node2D" unique_id=806225843 node_paths=PackedStringArray("stage", "stage_camera", "background_sprite", "avatar_layer", "item_display", "balloon", "popouts_layer", "save_screen", "load_save_screen")]
+script = ExtResource("1_scenario")
+avatar_scene = ExtResource("7_avatar")
+dialogue_transition_scene = ExtResource("13_dialogue_transition")
+standard_battle_scene = ExtResource("10_battle")
+tutorial_battle_1_scene = ExtResource("8_battle")
+tutorial_battle_2_scene = ExtResource("9_battle2")
+stage = NodePath("Stage")
+stage_camera = NodePath("Stage/Camera2D")
+background_sprite = NodePath("Stage/BackgroundLayer/Background")
+avatar_layer = NodePath("Stage/AvatarLayer")
+item_display = NodePath("Stage/ItemDisplay")
+balloon = NodePath("Stage/VisualNovelBalloon")
+popouts_layer = NodePath("PopoutsLayer")
+save_screen = NodePath("PopoutsLayer/SaveScreen")
+load_save_screen = NodePath("PopoutsLayer/LoadSaveScreen")
+
+[node name="Stage" type="Node2D" parent="." unique_id=1772881468]
+
+[node name="Camera2D" type="Camera2D" parent="Stage" unique_id=626084684]
+
+[node name="BackgroundLayer" type="Node2D" parent="Stage" unique_id=653455348]
+
+[node name="Background" type="Sprite2D" parent="Stage/BackgroundLayer" unique_id=711747730]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(960, 540)
+script = ExtResource("4_background")
+
+[node name="AvatarLayer" type="Node2D" parent="Stage" unique_id=1743433973]
+
+[node name="ItemDisplay" type="CanvasLayer" parent="Stage" unique_id=1305957345 node_paths=PackedStringArray("root", "overlay", "item_rect")]
+layer = 10
+script = ExtResource("5_item_display")
+root = NodePath("Root")
+overlay = NodePath("Root/Overlay")
+item_rect = NodePath("Root/Center/Item")
+
+[node name="Root" type="Control" parent="Stage/ItemDisplay" unique_id=1168182891]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="Stage/ItemDisplay/Root" unique_id=7166644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="Center" type="CenterContainer" parent="Stage/ItemDisplay/Root" unique_id=2121207679]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Item" type="TextureRect" parent="Stage/ItemDisplay/Root/Center" unique_id=456278467]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VisualNovelBalloon" parent="Stage" unique_id=2025812741 instance=ExtResource("2_balloon")]
+
+[node name="PopoutsLayer" type="CanvasLayer" parent="." unique_id=1618870118]
+layer = 100
+
+[node name="SaveScreen" parent="PopoutsLayer" unique_id=1313197839 node_paths=PackedStringArray("scenario") instance=ExtResource("11_save")]
+visible = false
+scenario = NodePath("../..")
+free_on_close = false
+
+[node name="LoadSaveScreen" parent="PopoutsLayer" unique_id=758447511 node_paths=PackedStringArray("scenario") instance=ExtResource("12_load")]
+visible = false
+scenario = NodePath("../..")
+free_on_close = false

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c4ni32ilc2sdy"]
+
+[ext_resource type="Script" uid="uid://dqylp0oq78mxx" path="res://scripts/battle/card.gd" id="1_card"]
+[ext_resource type="PackedScene" path="res://scenes/AsyncMove.tscn" id="3_async_move"]
+
+[node name="Card" type="Node2D" unique_id=947154565 node_paths=PackedStringArray("hit_button", "mover")]
+script = ExtResource("1_card")
+hit_button = NodePath("HitButton")
+mover = NodePath("AsyncMove")
+
+[node name="HitButton" type="Button" parent="." unique_id=883162775]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 100
+offset_left = -56.0
+offset_top = -89.0
+offset_right = 55.0
+offset_bottom = 90.0
+focus_mode = 0
+flat = true
+
+[node name="AsyncMove" parent="." unique_id=852193374 instance=ExtResource("3_async_move")]

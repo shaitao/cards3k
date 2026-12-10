@@ -1,0 +1,220 @@
+[gd_resource type="Theme" format=3 uid="uid://dav4w0ijfh3mt"]
+
+[ext_resource type="FontFile" uid="uid://c5a7prj6ebwa8" path="res://fonts/jiyedazi.ttf" id="17_c6bmf"]
+[ext_resource type="Texture2D" uid="uid://fh41uspvis4v" path="res://images/skill/pannel/buttons/button1/button1_disabled.webp" id="skill_button_button1_disabled"]
+[ext_resource type="Texture2D" uid="uid://xprki07qdfh" path="res://images/skill/pannel/buttons/button1/button1_hover.webp" id="skill_button_button1_hover"]
+[ext_resource type="Texture2D" uid="uid://cjqmu0guqvf67" path="res://images/skill/pannel/buttons/button1/button1.webp" id="skill_button_button1_normal"]
+[ext_resource type="Texture2D" uid="uid://c3f6ykvjxgjki" path="res://images/skill/pannel/buttons/button1/button1_pressed.webp" id="skill_button_button1_pressed"]
+[ext_resource type="Texture2D" uid="uid://n06qduow842l" path="res://images/skill/pannel/buttons/button2/button2_disabled.webp" id="skill_button_button2_disabled"]
+[ext_resource type="Texture2D" uid="uid://bdqv4rpwpccig" path="res://images/skill/pannel/buttons/button2/button2_hover.webp" id="skill_button_button2_hover"]
+[ext_resource type="Texture2D" uid="uid://c4vcvhkxxmasi" path="res://images/skill/pannel/buttons/button2/button2.webp" id="skill_button_button2_normal"]
+[ext_resource type="Texture2D" uid="uid://dpcyk0ms1fjv4" path="res://images/skill/pannel/buttons/button2/button2_pressed.webp" id="skill_button_button2_pressed"]
+[ext_resource type="Texture2D" uid="uid://cbhe6xcgppsxi" path="res://images/skill/pannel/buttons/button3/button3_disabled.webp" id="skill_button_button3_disabled"]
+[ext_resource type="Texture2D" uid="uid://ul0fjwb1eaxi" path="res://images/skill/pannel/buttons/button3/button3_hover.webp" id="skill_button_button3_hover"]
+[ext_resource type="Texture2D" uid="uid://citevi4uvon25" path="res://images/skill/pannel/buttons/button3/button3.webp" id="skill_button_button3_normal"]
+[ext_resource type="Texture2D" uid="uid://cg427pf2ihqod" path="res://images/skill/pannel/buttons/button3/button3_pressed.webp" id="skill_button_button3_pressed"]
+[ext_resource type="Texture2D" uid="uid://b7giiiog4gu8l" path="res://images/skill/pannel/buttons/button4/button4_disabled.webp" id="skill_button_button4_disabled"]
+[ext_resource type="Texture2D" uid="uid://do3i4qs6a17a5" path="res://images/skill/pannel/buttons/button4/button4_hover.webp" id="skill_button_button4_hover"]
+[ext_resource type="Texture2D" uid="uid://670eyqjilj2b" path="res://images/skill/pannel/buttons/button4/button4.webp" id="skill_button_button4_normal"]
+[ext_resource type="Texture2D" uid="uid://2cw1vymsa1y" path="res://images/skill/pannel/buttons/button4/button4_pressed.webp" id="skill_button_button4_pressed"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button1_disabled"]
+texture = ExtResource("skill_button_button1_disabled")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button1_hover"]
+texture = ExtResource("skill_button_button1_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button1_normal"]
+texture = ExtResource("skill_button_button1_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button1_pressed"]
+texture = ExtResource("skill_button_button1_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button2_disabled"]
+texture = ExtResource("skill_button_button2_disabled")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button2_hover"]
+texture = ExtResource("skill_button_button2_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button2_normal"]
+texture = ExtResource("skill_button_button2_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button2_pressed"]
+texture = ExtResource("skill_button_button2_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button4_disabled"]
+texture = ExtResource("skill_button_button4_disabled")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button4_hover"]
+texture = ExtResource("skill_button_button4_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button4_normal"]
+texture = ExtResource("skill_button_button4_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button4_pressed"]
+texture = ExtResource("skill_button_button4_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button3_disabled"]
+texture = ExtResource("skill_button_button3_disabled")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button3_hover"]
+texture = ExtResource("skill_button_button3_hover")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button3_normal"]
+texture = ExtResource("skill_button_button3_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_skill_button_button3_pressed"]
+texture = ExtResource("skill_button_button3_pressed")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_card_disabled"]
+bg_color = Color(0.035, 0.033, 0.03, 0.5)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.44, 0.38, 0.3, 0.25)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_card_hover"]
+bg_color = Color(0.08, 0.07, 0.058, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.74, 0.42, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_card_normal"]
+bg_color = Color(0.045, 0.04, 0.035, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.62, 0.35, 0.34)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_card_pressed"]
+bg_color = Color(0.025, 0.023, 0.02, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.64, 0.48, 0.24, 0.58)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_v_scroll_grabber"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.84, 0.74, 0.54, 0.58)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_v_scroll_grabber_highlight"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.96, 0.86, 0.62, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_v_scroll_grabber_pressed"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.7, 0.56, 0.34, 0.82)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_save_v_scroll_track"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0, 0, 0, 0.18)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[resource]
+default_font = ExtResource("17_c6bmf")
+default_font_size = 26
+Button/font_sizes/font_size = 22
+ButtonActionConfirm/base_type = &"Button"
+ButtonActionConfirm/font_sizes/font_size = 16
+ButtonActionConfirm/styles/disabled = SubResource("StyleBoxTexture_skill_button_button1_disabled")
+ButtonActionConfirm/styles/focus = SubResource("StyleBoxTexture_skill_button_button1_hover")
+ButtonActionConfirm/styles/hover = SubResource("StyleBoxTexture_skill_button_button1_hover")
+ButtonActionConfirm/styles/normal = SubResource("StyleBoxTexture_skill_button_button1_normal")
+ButtonActionConfirm/styles/pressed = SubResource("StyleBoxTexture_skill_button_button1_pressed")
+ButtonActionHint/base_type = &"Button"
+ButtonActionHint/font_sizes/font_size = 16
+ButtonActionHint/styles/disabled = SubResource("StyleBoxTexture_skill_button_button2_disabled")
+ButtonActionHint/styles/focus = SubResource("StyleBoxTexture_skill_button_button2_hover")
+ButtonActionHint/styles/hover = SubResource("StyleBoxTexture_skill_button_button2_hover")
+ButtonActionHint/styles/normal = SubResource("StyleBoxTexture_skill_button_button2_normal")
+ButtonActionHint/styles/pressed = SubResource("StyleBoxTexture_skill_button_button2_pressed")
+ButtonActionReject/base_type = &"Button"
+ButtonActionReject/font_sizes/font_size = 16
+ButtonActionReject/styles/disabled = SubResource("StyleBoxTexture_skill_button_button4_disabled")
+ButtonActionReject/styles/focus = SubResource("StyleBoxTexture_skill_button_button4_hover")
+ButtonActionReject/styles/hover = SubResource("StyleBoxTexture_skill_button_button4_hover")
+ButtonActionReject/styles/normal = SubResource("StyleBoxTexture_skill_button_button4_normal")
+ButtonActionReject/styles/pressed = SubResource("StyleBoxTexture_skill_button_button4_pressed")
+ButtonSkill/base_type = &"Button"
+ButtonSkill/font_sizes/font_size = 16
+ButtonSkill3/base_type = &"Button"
+ButtonSkill3/font_sizes/font_size = 16
+ButtonSkill3/styles/disabled = SubResource("StyleBoxTexture_skill_button_button3_disabled")
+ButtonSkill3/styles/focus = SubResource("StyleBoxTexture_skill_button_button3_hover")
+ButtonSkill3/styles/hover = SubResource("StyleBoxTexture_skill_button_button3_hover")
+ButtonSkill3/styles/normal = SubResource("StyleBoxTexture_skill_button_button3_normal")
+ButtonSkill3/styles/pressed = SubResource("StyleBoxTexture_skill_button_button3_pressed")
+RankLabel/base_type = &"Label"
+RankLabel/colors/font_color = Color(0.39171618, 0.35893163, 0, 1)
+RankLabel/font_sizes/font_size = 56
+RichTextLabel/font_sizes/normal_font_size = 30
+SaveCard/base_type = &"Button"
+SaveCard/styles/disabled = SubResource("StyleBoxFlat_save_card_disabled")
+SaveCard/styles/focus = SubResource("StyleBoxFlat_save_card_hover")
+SaveCard/styles/hover = SubResource("StyleBoxFlat_save_card_hover")
+SaveCard/styles/normal = SubResource("StyleBoxFlat_save_card_normal")
+SaveCard/styles/pressed = SubResource("StyleBoxFlat_save_card_pressed")
+SaverScrollContainer/base_type = &"ScrollContainer"
+SaverScrollContainer/constants/scrollbar_h_separation = 32
+SaverVScrollBar/base_type = &"VScrollBar"
+SaverVScrollBar/styles/grabber = SubResource("StyleBoxFlat_save_v_scroll_grabber")
+SaverVScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_save_v_scroll_grabber_highlight")
+SaverVScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_save_v_scroll_grabber_pressed")
+SaverVScrollBar/styles/scroll = SubResource("StyleBoxFlat_save_v_scroll_track")
+VNDialogueLabel/base_type = &"RichTextLabel"
+VNDialogueLabel/colors/default_color = Color(0.95, 0.93, 0.88, 1)
+VNDialogueLabel/font_sizes/normal_font_size = 28
+VNHintLabel/base_type = &"RankLabel"
+VNHintLabel/colors/font_color = Color(0.72, 0.7, 0.66, 0.82)
+VNHintLabel/font_sizes/font_size = 16
+VNProgressLabel/base_type = &"RankLabel"
+VNProgressLabel/colors/font_color = Color(0.92, 0.78, 0.42, 1)
+VNProgressLabel/font_sizes/font_size = 22
+VNResponseButton/base_type = &"Button"
+VNResponseButton/font_sizes/font_size = 22
+VNSpeakerLabel/base_type = &"RankLabel"
+VNSpeakerLabel/colors/font_color = Color(1, 0.9, 0.64, 1)
+VNSpeakerLabel/font_sizes/font_size = 32
+VNTitleLabel/base_type = &"RankLabel"
+VNTitleLabel/colors/font_color = Color(0.92, 0.84, 0.62, 1)
+VNTitleLabel/font_sizes/font_size = 32

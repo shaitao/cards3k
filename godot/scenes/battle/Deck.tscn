@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bybk2dsh3pxrn"]
+
+[ext_resource type="Script" path="res://scripts/battle/deck.gd" id="1_deck"]
+[ext_resource type="Texture2D" path="res://images/card/arrow.webp" id="2_arrow"]
+[ext_resource type="Script" path="res://scripts/effect/bounce_motion.gd" id="3_bounce"]
+
+[node name="Deck" type="Node2D" node_paths=PackedStringArray("turn_arrow", "turn_arrow_sprite", "turn_arrow_motion")]
+script = ExtResource("1_deck")
+turn_arrow = NodePath("TurnArrow")
+turn_arrow_sprite = NodePath("TurnArrow/Visual")
+turn_arrow_motion = NodePath("TurnArrow/Visual")
+
+[node name="TurnArrow" type="Node2D" parent="."]
+visible = false
+
+[node name="Visual" type="Sprite2D" parent="TurnArrow"]
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("2_arrow")
+script = ExtResource("3_bounce")
+amplitude = Vector2(12, 0)
+cycle_seconds = 0.7

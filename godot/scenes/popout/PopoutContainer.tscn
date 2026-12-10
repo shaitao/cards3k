@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dc1jl3pmae6vi"]
+
+[ext_resource type="Script" uid="uid://dyvd043vusqrj" path="res://scripts/popout/popout_container.gd" id="1_popout"]
+[ext_resource type="Script" uid="uid://cpgt21xpurgh8" path="res://scripts/transition/async_fade.gd" id="2_async_fade"]
+
+[node name="PopoutContainer" type="Control" unique_id=376813632 node_paths=PackedStringArray("mask", "content", "close_button", "content_fade")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_popout")
+mask = NodePath("Mask")
+content = NodePath("Center/Content")
+close_button = NodePath("Center/Content/CloseButton")
+content_fade = NodePath("ContentFade")
+
+[node name="Mask" type="ColorRect" parent="." unique_id=1726393340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1781637335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Center" unique_id=565319617]
+custom_minimum_size = Vector2(640, 540)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="CloseButton" type="Button" parent="Center/Content" unique_id=783100030]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 44.0
+grow_horizontal = 0
+focus_mode = 0
+text = "X"
+
+[node name="ContentFade" type="Node" parent="." unique_id=818341575 node_paths=PackedStringArray("faded_node")]
+script = ExtResource("2_async_fade")
+faded_node = NodePath("../Center/Content")
+default_duration = 0.18

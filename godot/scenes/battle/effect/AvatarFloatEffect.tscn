@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cege8voadus0r"]
+
+[ext_resource type="Script" uid="uid://c57vtylwq0m3s" path="res://scripts/effect/avatar_float_effect.gd" id="1_effect"]
+[ext_resource type="Texture2D" uid="uid://bkeu74omh2vpt" path="res://images/character/zhang_jue.webp" id="2_3bi2r"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://3y47tp3stjtd" path="res://scripts/transition/async_move.gd" id="3_move"]
+[ext_resource type="Script" uid="uid://cpgt21xpurgh8" path="res://scripts/transition/async_fade.gd" id="4_fade"]
+
+[node name="AvatarFloatEffect" type="Node2D" unique_id=73853972 node_paths=PackedStringArray("avatar_sprite", "message_label", "mover", "fade")]
+script = ExtResource("1_effect")
+avatar_sprite = NodePath("Avatar")
+message_label = NodePath("Message")
+mover = NodePath("AsyncMove")
+fade = NodePath("AsyncFade")
+
+[node name="Avatar" type="Sprite2D" parent="." unique_id=1930941929]
+position = Vector2(0, -309)
+scale = Vector2(0.824, 0.824)
+texture = ExtResource("2_3bi2r")
+
+[node name="Message" type="RichTextLabel" parent="." unique_id=1078889524]
+offset_left = -400.0
+offset_right = 400.0
+offset_bottom = 102.0
+theme = ExtResource("2_theme")
+bbcode_enabled = true
+text = "[center]消息[/center]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="AsyncMove" type="Node2D" parent="." unique_id=367983297]
+script = ExtResource("3_move")
+
+[node name="AsyncFade" type="Node" parent="." unique_id=1756257292]
+script = ExtResource("4_fade")

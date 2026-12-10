@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://bnxunsigqntn8"]
+
+[ext_resource type="PackedScene" uid="uid://dc1jl3pmae6vi" path="res://scenes/popout/PopoutContainer.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/shop/shop_purchase_confirm_popout.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" uid="uid://dhpqk753e4ter" path="res://scenes/popout/ConfirmButton.tscn" id="4_button"]
+[ext_resource type="Texture2D" uid="uid://dmmopp3htjai" path="res://images/popout/coin.webp" id="5_coin"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.018, 0.11, 0.105, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.64, 0.36, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon"]
+bg_color = Color(0.015, 0.09, 0.085, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.62, 0.34, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_description"]
+bg_color = Color(0.01, 0.06, 0.06, 0.58)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.44, 0.25, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ShopPurchaseConfirmPopout" unique_id=627323827 node_paths=PackedStringArray("icon_rect", "name_label", "description_label", "price_label", "confirm_button", "notification_anchor") instance=ExtResource("1_base")]
+theme = ExtResource("3_theme")
+script = ExtResource("2_script")
+icon_rect = NodePath("Center/Content/Panel/Margin/Layout/Body/IconFrame/IconCenter/Icon")
+name_label = NodePath("Center/Content/Panel/Margin/Layout/Header/NameLabel")
+description_label = NodePath("Center/Content/Panel/Margin/Layout/Body/DescriptionPanel/DescriptionMargin/DescriptionLabel")
+price_label = NodePath("Center/Content/Panel/Margin/Layout/PriceRow/PriceLabel")
+confirm_button = NodePath("Center/Content/Panel/Margin/Layout/ButtonRow/PurchaseButton")
+notification_anchor = NodePath("Center/Content/Panel")
+
+[node name="Content" parent="Center" parent_id_path=PackedInt32Array(1781637335) index="0" unique_id=565319617]
+custom_minimum_size = Vector2(820, 460)
+
+[node name="Panel" type="PanelContainer" parent="Center/Content" index="0" unique_id=1896072281]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_right = 2.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Center/Content/Panel" index="0" unique_id=941770198]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 30
+
+[node name="Layout" type="VBoxContainer" parent="Center/Content/Panel/Margin" index="0" unique_id=1593189917]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Header" type="HBoxContainer" parent="Center/Content/Panel/Margin/Layout" index="0" unique_id=533706778]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="NameLabel" type="Label" parent="Center/Content/Panel/Margin/Layout/Header" index="0" unique_id=1843793260]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "装备"
+vertical_alignment = 1
+
+[node name="Body" type="HBoxContainer" parent="Center/Content/Panel/Margin/Layout" index="1" unique_id=153724436]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="IconFrame" type="PanelContainer" parent="Center/Content/Panel/Margin/Layout/Body" index="0" unique_id=15621580]
+custom_minimum_size = Vector2(210, 230)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon")
+
+[node name="IconCenter" type="CenterContainer" parent="Center/Content/Panel/Margin/Layout/Body/IconFrame" index="0" unique_id=446265492]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Center/Content/Panel/Margin/Layout/Body/IconFrame/IconCenter" index="0" unique_id=1065305088]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DescriptionPanel" type="PanelContainer" parent="Center/Content/Panel/Margin/Layout/Body" index="1" unique_id=468007206]
+custom_minimum_size = Vector2(0, 230)
+custom_maximum_size = Vector2(460, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_description")
+
+[node name="DescriptionMargin" type="MarginContainer" parent="Center/Content/Panel/Margin/Layout/Body/DescriptionPanel" index="0" unique_id=808729824]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="DescriptionLabel" type="Label" parent="Center/Content/Panel/Margin/Layout/Body/DescriptionPanel/DescriptionMargin" index="0" unique_id=1821895958]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.86, 0.66, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.035, 0.015, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 24
+text = "装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果装备效果"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PriceRow" type="HBoxContainer" parent="Center/Content/Panel/Margin/Layout" index="2" unique_id=2081926471]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="PriceTitle" type="Label" parent="Center/Content/Panel/Margin/Layout/PriceRow" index="0" unique_id=872498607]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.56, 1)
+theme_override_font_sizes/font_size = 24
+text = "价格"
+vertical_alignment = 1
+
+[node name="Coin" type="TextureRect" parent="Center/Content/Panel/Margin/Layout/PriceRow" index="1" unique_id=398942229]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="Center/Content/Panel/Margin/Layout/PriceRow" index="2" unique_id=256266655]
+custom_minimum_size = Vector2(48, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.01, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 28
+text = "3"
+vertical_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="Center/Content/Panel/Margin/Layout" index="3" unique_id=737283323]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PurchaseButton" parent="Center/Content/Panel/Margin/Layout/ButtonRow" index="0" unique_id=236230032 instance=ExtResource("4_button")]
+layout_mode = 2
+text = "购买"
+
+[node name="CloseButton" parent="Center/Content" index="1" unique_id=783100030]
+offset_left = -48.0
+offset_top = -36.0
+offset_right = -12.0
+offset_bottom = 0.0

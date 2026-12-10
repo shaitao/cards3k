@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c2p7ajxiw1nnr"]
+
+[ext_resource type="Script" uid="uid://cgjgl63n65s2q" path="res://scripts/save/save_card.gd" id="1_script"]
+
+[node name="SaveCard" type="Button" unique_id=848281639 node_paths=PackedStringArray("slot_label", "title_label", "preview_label", "time_label")]
+custom_minimum_size = Vector2(520, 118)
+offset_right = 520.0
+offset_bottom = 118.0
+theme_type_variation = &"SaveCard"
+script = ExtResource("1_script")
+slot_label = NodePath("Margin/Layout/SlotLabel")
+title_label = NodePath("Margin/Layout/TitleLabel")
+preview_label = NodePath("Margin/Layout/PreviewLabel")
+time_label = NodePath("Margin/Layout/TimeLabel")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=2101884120]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=599969353]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="SlotLabel" type="Label" parent="Margin/Layout" unique_id=435895740]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.76, 0.52, 1)
+theme_override_font_sizes/font_size = 18
+text = "存档"
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout" unique_id=1462513534]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.86, 1)
+theme_override_font_sizes/font_size = 22
+text = "空"
+text_overrun_behavior = 3
+
+[node name="PreviewLabel" type="Label" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.73, 0.64, 1)
+theme_override_font_sizes/font_size = 17
+text_overrun_behavior = 3
+
+[node name="TimeLabel" type="Label" parent="Margin/Layout" unique_id=136074466]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.68, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text_overrun_behavior = 3

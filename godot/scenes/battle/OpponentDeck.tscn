@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://swmnvq73ocjl"]
+
+[ext_resource type="PackedScene" uid="uid://bybk2dsh3pxrn" path="res://scenes/battle/Deck.tscn" id="1_deck"]
+[ext_resource type="Script" uid="uid://sdwal7vij3un" path="res://scripts/battle/opponent_deck.gd" id="2_opponent_deck"]
+
+[node name="OpponentDeck" unique_id=40197656 instance=ExtResource("1_deck")]
+script = ExtResource("2_opponent_deck")

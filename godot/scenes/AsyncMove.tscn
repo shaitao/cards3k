@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://3y47tp3stjtd" path="res://scripts/transition/async_move.gd" id="1_async_move"]
+
+[node name="AsyncMove" type="Node2D"]
+script = ExtResource("1_async_move")

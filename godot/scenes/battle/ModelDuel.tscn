@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle/Battle.tscn" id="1_battle"]
+[ext_resource type="Script" path="res://scripts/battle/model_duel.gd" id="2_script"]
+[ext_resource type="Theme" path="res://themes/visual_novel_theme.tres" id="4_theme"]
+
+[node name="ModelDuel" instance=ExtResource("1_battle")]
+script = ExtResource("2_script")
+open_shop_after_battle = false
+
+[node name="DuelHUD" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Back" type="Button" parent="DuelHUD"]
+unique_name_in_owner = true
+offset_left = 26.0
+offset_top = 24.0
+offset_right = 206.0
+offset_bottom = 86.0
+theme = ExtResource("4_theme")
+theme_type_variation = &"ButtonActionReject"
+theme_override_font_sizes/font_size = 26
+text = "返回菜单"
+
+[node name="OpponentName" type="Label" parent="DuelHUD"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -310.0
+offset_top = 24.0
+offset_right = -30.0
+offset_bottom = 86.0
+mouse_filter = 2
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(0.98, 0.94, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://cse3kia7jsm4o"]
+
+[ext_resource type="Script" uid="uid://tbgugc7ougyf" path="res://scripts/battle/battle_scene.gd" id="1_battle_scene"]
+[ext_resource type="Texture2D" uid="uid://c5kxu6opm0lt" path="res://images/card/background.webp" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://pk0ufqyl8g1q" path="res://images/card/table.webp" id="3_table"]
+[ext_resource type="Texture2D" uid="uid://cycxljlcvhkrd" path="res://images/character/nanhua_immortal.webp" id="4_opponent"]
+[ext_resource type="Theme" uid="uid://dav4w0ijfh3mt" path="res://themes/visual_novel_theme.tres" id="7_theme"]
+[ext_resource type="PackedScene" uid="uid://swmnvq73ocjl" path="res://scenes/battle/OpponentDeck.tscn" id="8_opponent_deck"]
+[ext_resource type="Script" uid="uid://cpgt21xpurgh8" path="res://scripts/transition/async_fade.gd" id="8_pk84k"]
+[ext_resource type="PackedScene" uid="uid://c4ni32ilc2sdy" path="res://scenes/battle/Card.tscn" id="8_q5nyf"]
+[ext_resource type="PackedScene" uid="uid://dtbel44kvu0ju" path="res://scenes/novel/VisualNovelBalloon.tscn" id="9_2ckr4"]
+[ext_resource type="PackedScene" uid="uid://b28w8cf1j6pcf" path="res://scenes/battle/PlayerDeck.tscn" id="9_player_deck"]
+[ext_resource type="Script" uid="uid://ckjahkvgym68c" path="res://scripts/battle/open_area.gd" id="10_open_area"]
+[ext_resource type="PackedScene" uid="uid://6n7g4bppgokk" path="res://scenes/battle/skill/SkillPanel.tscn" id="11_mgs6c"]
+[ext_resource type="PackedScene" uid="uid://u7stkhqqy5s5" path="res://scenes/shop/ShopPopout.tscn" id="12_shop_popout"]
+
+[node name="Battle" type="Node2D" unique_id=1101955932 node_paths=PackedStringArray("battle_camera", "balloon", "player_deck", "opponent_deck", "opponent_avatar_sprite", "open_area", "pattern_label", "confirm_button", "pass_button", "hint_button", "skill_group", "score_label", "skill_panel", "center_notification", "world_effect", "shop_popout")]
+script = ExtResource("1_battle_scene")
+battle_camera = NodePath("Camera2D")
+balloon = NodePath("VisualNovelBalloon")
+player_deck = NodePath("World/CardLayer/PlayerDeck")
+opponent_deck = NodePath("World/CardLayer/OpponentDeck")
+opponent_avatar_sprite = NodePath("World/CharacterLayer/OpponentAvatar")
+open_area = NodePath("World/CardLayer/OpenArea")
+pattern_label = NodePath("World/ActionBar/HandTypeLabel")
+confirm_button = NodePath("World/ActionBar/ConfirmButton")
+pass_button = NodePath("World/ActionBar/PassButton")
+hint_button = NodePath("World/ActionBar/HintButton")
+skill_group = NodePath("Skill/SkillGroup")
+score_label = NodePath("Skill/SkillGroup/Score")
+skill_panel = NodePath("Skill/SkillGroup/SkillPanel")
+center_notification = NodePath("CanvasLayer/CenterNotification")
+world_effect = NodePath("WorldEffect")
+shop_popout = NodePath("CanvasLayer/ShopPopout")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=988634888]
+
+[node name="World" type="Node2D" parent="." unique_id=876452535]
+
+[node name="BackgroundLayer" type="Node2D" parent="World" unique_id=1816689925]
+z_index = -100
+position = Vector2(0, 2)
+
+[node name="Background" type="Sprite2D" parent="World/BackgroundLayer" unique_id=1890379129]
+scale = Vector2(1.722, 1.722)
+texture = ExtResource("2_background")
+
+[node name="CharacterLayer" type="Node2D" parent="World" unique_id=1122377996]
+z_index = -30
+
+[node name="OpponentAvatar" type="Sprite2D" parent="World/CharacterLayer" unique_id=1685652847]
+position = Vector2(-8, -75)
+scale = Vector2(1.2501162, 1.2263477)
+texture = ExtResource("4_opponent")
+
+[node name="TableLayer" type="Node2D" parent="World" unique_id=2113576078]
+z_index = -10
+position = Vector2(0, -22)
+
+[node name="Table" type="Sprite2D" parent="World/TableLayer" unique_id=963298765]
+position = Vector2(0, 345)
+scale = Vector2(3.0426066, 2.0984126)
+texture = ExtResource("3_table")
+
+[node name="CardLayer" type="Node2D" parent="World" unique_id=1961221152]
+z_index = 10
+
+[node name="OpponentDeck" parent="World/CardLayer" unique_id=309505150 instance=ExtResource("8_opponent_deck")]
+position = Vector2(0, -19)
+scale = Vector2(0.618, 0.618)
+
+[node name="OpenArea" type="Node2D" parent="World/CardLayer" unique_id=1646816389 node_paths=PackedStringArray("pass_fade")]
+position = Vector2(0, 126)
+scale = Vector2(0.75, 0.75)
+script = ExtResource("10_open_area")
+pass_fade = NodePath("AsyncFade")
+
+[node name="AsyncFade" type="Node" parent="World/CardLayer/OpenArea" unique_id=145686586 node_paths=PackedStringArray("faded_node", "scaled_node")]
+script = ExtResource("8_pk84k")
+faded_node = NodePath("../PassRoot/PassLabel")
+scaled_node = NodePath("../PassRoot")
+metadata/_custom_type_script = "uid://cpgt21xpurgh8"
+
+[node name="PassRoot" type="Node2D" parent="World/CardLayer/OpenArea" unique_id=1870045542]
+
+[node name="PassLabel" type="Label" parent="World/CardLayer/OpenArea/PassRoot" unique_id=1914546375]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_theme")
+theme_override_colors/font_color = Color(0.45615208, 0.035305135, 3.128499e-07, 1)
+theme_override_font_sizes/font_size = 96
+text = "要不起"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerDeck" parent="World/CardLayer" unique_id=1771056280 instance=ExtResource("9_player_deck")]
+position = Vector2(0, 381)
+scale = Vector2(0.85, 0.85)
+show_turn_arrow = true
+
+[node name="Card" parent="World/CardLayer/PlayerDeck" unique_id=99174859 instance=ExtResource("8_q5nyf")]
+
+[node name="ActionBar" type="HBoxContainer" parent="World" unique_id=288432150]
+custom_minimum_size = Vector2(640, 56)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = 216.0
+offset_right = 320.0
+offset_bottom = 272.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("7_theme")
+alignment = 1
+
+[node name="HandTypeLabel" type="Label" parent="World/ActionBar" unique_id=1633386970]
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+theme = ExtResource("7_theme")
+text = "三带一"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="World/ActionBar" unique_id=1879929958]
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("7_theme")
+theme_type_variation = &"ButtonActionConfirm"
+theme_override_font_sizes/font_size = 26
+text = "确认"
+
+[node name="PassButton" type="Button" parent="World/ActionBar" unique_id=276960758]
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("7_theme")
+theme_type_variation = &"ButtonActionReject"
+theme_override_font_sizes/font_size = 26
+text = "不出"
+
+[node name="HintButton" type="Button" parent="World/ActionBar" unique_id=847313142]
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("7_theme")
+theme_type_variation = &"ButtonActionHint"
+theme_override_font_sizes/font_size = 26
+text = "提示"
+
+[node name="Effect" type="Node2D" parent="World" unique_id=2121042386]
+
+[node name="WorldEffect" type="CanvasLayer" parent="." unique_id=1641163254]
+
+[node name="Skill" type="CanvasLayer" parent="." unique_id=818206718]
+
+[node name="SkillGroup" type="VBoxContainer" parent="Skill" unique_id=174794963]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = -333.0
+offset_right = -32.0
+offset_bottom = 175.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme = ExtResource("7_theme")
+alignment = 1
+
+[node name="Score" type="Label" parent="Skill/SkillGroup" unique_id=572308398]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "得分：100"
+horizontal_alignment = 1
+
+[node name="SkillPanel" parent="Skill/SkillGroup" unique_id=1605558578 instance=ExtResource("11_mgs6c")]
+layout_mode = 2
+
+[node name="VisualNovelBalloon" parent="." unique_id=145033420 instance=ExtResource("9_2ckr4")]
+
+[node name="DialoguePanel" parent="VisualNovelBalloon/Root" parent_id_path=PackedInt32Array(145033420, 261713710) index="4" unique_id=2108240563]
+offset_top = -294.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=422733817]
+
+[node name="CenterNotification" type="Control" parent="CanvasLayer" unique_id=1047502527]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -27.5
+offset_right = 27.5
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopPopout" parent="CanvasLayer" unique_id=989028807 instance=ExtResource("12_shop_popout")]
+visible = false
+
+[editable path="VisualNovelBalloon"]

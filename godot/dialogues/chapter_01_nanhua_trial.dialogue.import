@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://culinbk1axyvj"
+path="res://.godot/imported/chapter_01_nanhua_trial.dialogue-43f872b073b70446ae674e7bc546b96a.tres"
+
+[deps]
+
+source_file="res://dialogues/chapter_01_nanhua_trial.dialogue"
+dest_files=["res://.godot/imported/chapter_01_nanhua_trial.dialogue-43f872b073b70446ae674e7bc546b96a.tres"]
+
+[params]
+
+defaults=true
