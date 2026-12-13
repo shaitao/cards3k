@@ -20,6 +20,7 @@ impl ModelOpponent {
     pub fn load(model: i64, seat: AvatarId) -> Result<Self, Box<dyn std::error::Error>> {
         let weights: &[u8] = match model {
             GdGameSession::MODEL_PPO => include_bytes!("../models/ppo-200k.safetensors"),
+            GdGameSession::MODEL_GRPPO => include_bytes!("../models/grppo-200k.safetensors"),
             GdGameSession::MODEL_GRPO => include_bytes!("../models/grpo-200k.safetensors"),
             GdGameSession::MODEL_GSPO => include_bytes!("../models/gspo-200k.safetensors"),
             _ => return Err("unknown model".into()),

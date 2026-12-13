@@ -3,6 +3,7 @@ extends BattleScene
 
 const OPPONENT_AVATARS: Dictionary[int, int] = {
     GdGameSession.MODEL_PPO: Avatar.DuelPortrait.DRAGON,
+    GdGameSession.MODEL_GRPPO: Avatar.DuelPortrait.DRAGON_WHALE,
     GdGameSession.MODEL_GRPO: Avatar.DuelPortrait.WHALE,
     GdGameSession.MODEL_GSPO: Avatar.DuelPortrait.QW,
 }

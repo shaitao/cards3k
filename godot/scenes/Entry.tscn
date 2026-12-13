@@ -66,9 +66,9 @@ anchor_left = 0.09
 anchor_top = 0.5
 anchor_right = 0.09
 anchor_bottom = 0.5
-offset_top = -258.0
+offset_top = -302.0
 offset_right = 410.0
-offset_bottom = 258.0
+offset_bottom = 302.0
 theme_override_constants/separation = 14
 alignment = 1
 
@@ -89,6 +89,12 @@ alignment = 0
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 74)
 text = "打牌（PPO）"
+alignment = 0
+
+[node name="GRPPO" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+text = "打牌（GRPPO）"
 alignment = 0
 
 [node name="GRPO" type="Button" parent="Menu"]

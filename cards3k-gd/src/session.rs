@@ -59,6 +59,8 @@ impl GdGameSession {
     pub const MODEL_GRPO: i64 = 3;
     #[constant]
     pub const MODEL_GSPO: i64 = 4;
+    #[constant]
+    pub const MODEL_GRPPO: i64 = 5;
 
     #[func]
     fn model_duels_available() -> bool {

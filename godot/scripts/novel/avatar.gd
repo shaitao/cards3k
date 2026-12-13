@@ -8,10 +8,11 @@ const NORMAL_TINT: Color = Color(1.0, 1.0, 1.0, 1.0)
 const INACTIVE_TINT: Color = Color(0.65, 0.65, 0.65, 1.0)
 
 # Duel-only portraits use negative IDs, separate from the engine's character kinds and -1 (unknown).
-enum DuelPortrait { DRAGON = -2, WHALE = -3, QW = -4 }
+enum DuelPortrait { DRAGON = -2, WHALE = -3, QW = -4, DRAGON_WHALE = -5 }
 
 const AVATARS: Dictionary = {
 	DuelPortrait.DRAGON: preload("res://images/character/ppo_dragon.webp"),
+	DuelPortrait.DRAGON_WHALE: preload("res://images/character/grppo_dragon_whale.webp"),
 	DuelPortrait.WHALE: preload("res://images/character/grpo_whale.webp"),
 	DuelPortrait.QW: preload("res://images/character/gspo_qw.webp"),
 	CharacterKind.ZHANG_JUE: preload("res://images/character/zhang_jue.webp"),
@@ -45,6 +46,7 @@ const DISPLAY_NAME_KEYS: Dictionary = {
 
 const DEFAULT_DISPLAY_NAMES: Dictionary = {
 	DuelPortrait.DRAGON: "龙娘",
+	DuelPortrait.DRAGON_WHALE: "龙鲸娘",
 	DuelPortrait.WHALE: "鲸鱼娘",
 	DuelPortrait.QW: "QW娘",
 	CharacterKind.ZHANG_JUE: "张角",

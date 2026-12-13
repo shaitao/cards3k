@@ -108,9 +108,10 @@ pub(super) fn grouped_self_play(
     seed: u64,
     deals: usize,
     group_size: usize,
+    collect_values: bool,
     device: Device,
 ) -> Result<Vec<Episode>> {
-    play_deals(net, None, seed, deals, group_size, false, device)
+    play_deals(net, None, seed, deals, group_size, collect_values, device)
 }
 
 fn play_deals(

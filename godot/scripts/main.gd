@@ -5,6 +5,7 @@ const DuelController := preload("res://scripts/battle/model_duel.gd")
 
 @onready var story: Button = %Story
 @onready var ppo: Button = %PPO
+@onready var grppo: Button = %GRPPO
 @onready var grpo: Button = %GRPO
 @onready var gspo: Button = %GSPO
 @onready var status: Label = %Status
@@ -16,6 +17,7 @@ func _ready() -> void:
         return
     story.pressed.connect(_open_story)
     _configure_duel_button(ppo, GdGameSession.MODEL_PPO)
+    _configure_duel_button(grppo, GdGameSession.MODEL_GRPPO)
     _configure_duel_button(grpo, GdGameSession.MODEL_GRPO)
     _configure_duel_button(gspo, GdGameSession.MODEL_GSPO)
     story.grab_focus()

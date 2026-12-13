@@ -136,7 +136,7 @@ func resume_turn_arrow_motion() -> void:
 
 
 func _sync_turn_arrow_motion() -> void:
-	if turn_arrow_motion == null:
+	if Engine.is_editor_hint() or turn_arrow_motion == null:
 		return
 
 	if _turn_arrow_motion_suspended or turn_arrow == null or not turn_arrow.visible:

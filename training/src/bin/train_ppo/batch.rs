@@ -41,10 +41,42 @@ impl PolicyClip {
     }
 }
 
+#[derive(Clone, Copy, Default)]
+pub(super) struct GroupStats {
+    pub mean: f32,
+    pub std: f32,
+}
+
+impl GroupStats {
+    pub(super) fn advantage(self, score: f32, old_correction: f32) -> f32 {
+        if self.std == 0. {
+            return 0.;
+        }
+        (score - self.mean + old_correction) / self.std
+    }
+}
+
 pub(super) enum PolicyTargets<'a> {
     Returns,
-    GroupedActions(&'a [[f32; 2]]),
-    SeatSequences(&'a [[f32; 2]]),
+    GroupedActions(&'a [[GroupStats; 2]]),
+    CorrectedGroupedActions(&'a [[GroupStats; 2]]),
+    GroupMeanReturns(&'a [[GroupStats; 2]]),
+    SeatSequences(&'a [[GroupStats; 2]]),
+}
+
+struct ValueTargets {
+    returns: Tensor,
+    group_baselines: Option<Tensor>,
+}
+
+impl ValueTargets {
+    fn loss(&self, head: Tensor) -> Tensor {
+        let estimate = match &self.group_baselines {
+            Some(z) => z - head,
+            None => head,
+        };
+        estimate.mse_loss(&self.returns, Reduction::Mean)
+    }
 }
 
 struct SeatSequences {
@@ -72,6 +104,122 @@ impl SeatSequences {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn group_mean_shifts_each_ppo_return_without_scaling_or_masking_ties() {
+        let device = Device::Cpu;
+        let store = nn::VarStore::new(device);
+        let net = training::network::build_network_with_size(&store.root(), 1, 16);
+        let mut episodes =
+            super::super::rollout::grouped_self_play(&net, 17, 1, 4, true, device).unwrap();
+        let groups = [[
+            GroupStats { mean: 8., std: 0. },
+            GroupStats { mean: 5., std: 3. },
+        ]; 4];
+        let zero_groups = [[GroupStats::default(); 2]; 4];
+        let mut offsets = Vec::new();
+        for (game, episode) in episodes.iter_mut().enumerate() {
+            for (seat, row) in episode.players.iter_mut().enumerate() {
+                for decision in &mut row.decisions {
+                    decision.value = 0.5;
+                    offsets.push(groups[game][seat].mean);
+                }
+            }
+        }
+        let batch =
+            |targets| Batch::from_games(&episodes, false, targets, device, usize::MAX).unwrap();
+        let ppo = batch(PolicyTargets::Returns);
+        let zero = batch(PolicyTargets::GroupMeanReturns(&zero_groups));
+        let shifted = batch(PolicyTargets::GroupMeanReturns(&groups));
+        assert!(zero.advantages.equal(&ppo.advantages));
+        let ppo_returns = ppo.value_targets.unwrap().returns;
+        assert!(zero.value_targets.unwrap().returns.equal(&ppo_returns));
+        let residuals = ppo_returns - Tensor::from_slice(&offsets);
+        assert!(shifted.advantages.equal(&(&residuals - 0.5)));
+        assert_eq!(
+            shifted
+                .value_targets
+                .unwrap()
+                .loss(residuals)
+                .double_value(&[]),
+            0.
+        );
+    }
+
+    #[test]
+    fn corrected_group_targets_reconstruct_each_decisions_ppo_return() {
+        let device = Device::Cpu;
+        let store = nn::VarStore::new(device);
+        let net = training::network::build_network_with_size(&store.root(), 1, 16);
+        let mut episodes =
+            super::super::rollout::grouped_self_play(&net, 7, 1, 4, true, device).unwrap();
+        let groups = [[
+            GroupStats { mean: 9., std: 2. },
+            GroupStats { mean: 6., std: 4. },
+        ]; 4];
+        let mut expected_baselines = Vec::new();
+        let mut expected_advantages = Vec::new();
+        for episode in &mut episodes {
+            for (seat, row) in episode.players.iter_mut().enumerate() {
+                let mut past_rewards = 0.;
+                let mut baselines = Vec::new();
+                for decision in &mut row.decisions {
+                    decision.value = 0.;
+                    baselines.push(groups[0][seat].mean - past_rewards);
+                    past_rewards += decision.reward;
+                }
+                for baseline in baselines.into_iter().rev() {
+                    expected_baselines.push(baseline);
+                    expected_advantages
+                        .push((past_rewards - groups[0][seat].mean + 0.5) / groups[0][seat].std);
+                }
+            }
+        }
+        let batch = |episodes: &[Episode], targets| {
+            Batch::from_games(episodes, false, targets, device, usize::MAX).unwrap()
+        };
+        let ppo = batch(&episodes, PolicyTargets::Returns);
+        let grpo = batch(&episodes, PolicyTargets::GroupedActions(&groups));
+        let initial = batch(&episodes, PolicyTargets::CorrectedGroupedActions(&groups));
+        let returns = ppo.value_targets.unwrap().returns;
+        assert!(initial.advantages.equal(&grpo.advantages));
+        let labels = initial.value_targets.unwrap();
+        assert!(labels.returns.equal(&returns));
+        assert!(
+            labels
+                .group_baselines
+                .unwrap()
+                .equal(&Tensor::from_slice(&expected_baselines))
+        );
+        for episode in &mut episodes {
+            for row in &mut episode.players {
+                for decision in &mut row.decisions {
+                    decision.value = 0.5;
+                }
+            }
+        }
+        let later = batch(&episodes, PolicyTargets::CorrectedGroupedActions(&groups));
+        assert!(
+            later
+                .advantages
+                .equal(&Tensor::from_slice(&expected_advantages))
+        );
+        assert!(later.value_targets.unwrap().returns.equal(&returns));
+    }
+
+    #[test]
+    fn corrected_value_gradient_moves_group_score_minus_head_towards_return() {
+        let targets = ValueTargets {
+            returns: Tensor::from_slice(&[3.0_f32, -2.]),
+            group_baselines: Some(Tensor::from_slice(&[1.0_f32, 0.])),
+        };
+        let head = Tensor::zeros([2], (Kind::Float, Device::Cpu)).set_requires_grad(true);
+        let loss = targets.loss(head.shallow_clone());
+        assert_eq!(loss.double_value(&[]), 4.);
+        loss.backward();
+        assert!(head.grad().equal(&Tensor::from_slice(&[2.0_f32, -2.])));
+        assert_eq!(targets.loss(&head - head.grad()).double_value(&[]), 0.);
+    }
 
     #[test]
     fn asymmetric_hard_clip_only_stops_gradients_in_the_favored_direction() {
@@ -136,7 +284,7 @@ pub(super) struct Batch {
     legal: Tensor,
     actions: Tensor,
     old_logp: Tensor,
-    returns: Option<Tensor>,
+    value_targets: Option<ValueTargets>,
     advantages: Tensor,
     sequences: Option<SeatSequences>,
 }
@@ -155,12 +303,20 @@ impl Batch {
         let mut masks = Vec::new();
         let mut actions = Vec::new();
         let mut old_logp = Vec::new();
+        let train_value = matches!(
+            targets,
+            PolicyTargets::Returns
+                | PolicyTargets::CorrectedGroupedActions(_)
+                | PolicyTargets::GroupMeanReturns(_)
+        );
         let mut returns = Vec::new();
+        let mut group_baselines = Vec::new();
         let mut advantages = Vec::new();
         let mut owners = Vec::new();
         let mut lengths = Vec::new();
         for (game, episode) in episodes.iter().enumerate() {
             for (seat, row) in episode.players.iter().enumerate() {
+                let score = episode.score(seat);
                 let start = (2 * game + seat) * MAX_SEQ_LEN;
                 tokens[start..start + row.steps.len()].copy_from_slice(&row.steps);
                 let mut remaining = 0.0;
@@ -168,8 +324,8 @@ impl Batch {
                 for d in row.decisions.iter().rev() {
                     // A short benchmark can stop partway through the last game.
                     // The full suffix still contributes to its Monte Carlo returns.
+                    remaining += d.reward;
                     if game + 1 == episodes.len() && d.position >= final_game_positions {
-                        remaining += d.reward;
                         continue;
                     }
                     positions.push((start + d.position) as i64);
@@ -177,12 +333,23 @@ impl Batch {
                     actions.push(d.action);
                     old_logp.push(d.logp);
                     match targets {
-                        PolicyTargets::GroupedActions(scores) => {
-                            advantages.push(scores[game][seat])
+                        PolicyTargets::GroupedActions(groups) => {
+                            advantages.push(groups[game][seat].advantage(score, 0.))
+                        }
+                        PolicyTargets::CorrectedGroupedActions(groups) => {
+                            let group = groups[game][seat];
+                            let past_rewards = score - remaining;
+                            group_baselines.push(group.mean - past_rewards);
+                            returns.push(remaining);
+                            advantages.push(group.advantage(score, d.value));
+                        }
+                        PolicyTargets::GroupMeanReturns(groups) => {
+                            let residual_return = remaining - groups[game][seat].mean;
+                            returns.push(residual_return);
+                            advantages.push(residual_return - d.value);
                         }
                         PolicyTargets::SeatSequences(_) => {}
                         PolicyTargets::Returns => {
-                            remaining += d.reward;
                             returns.push(remaining);
                             advantages.push(if first_round {
                                 remaining
@@ -192,14 +359,14 @@ impl Batch {
                         }
                     }
                 }
-                if let PolicyTargets::SeatSequences(scores) = targets
+                if let PolicyTargets::SeatSequences(groups) = targets
                     && positions.len() > first_decision
                 {
                     owners.resize(positions.len(), lengths.len() as i64);
                     lengths.push((positions.len() - first_decision) as f32);
-                    advantages.push(scores[game][seat]);
+                    advantages.push(groups[game][seat].advantage(score, 0.));
                 }
-                if matches!(targets, PolicyTargets::Returns) && remaining != episode.score(seat) {
+                if train_value && remaining != score {
                     return Err(format!("seat {seat}: returns do not sum to terminal score").into());
                 }
             }
@@ -214,8 +381,11 @@ impl Batch {
                 .to_device(device),
             actions: Tensor::from_slice(&actions).unsqueeze(1).to_device(device),
             old_logp: Tensor::from_slice(&old_logp).to_device(device),
-            returns: matches!(targets, PolicyTargets::Returns)
-                .then(|| Tensor::from_slice(&returns).to_device(device)),
+            value_targets: train_value.then(|| ValueTargets {
+                returns: Tensor::from_slice(&returns).to_device(device),
+                group_baselines: matches!(targets, PolicyTargets::CorrectedGroupedActions(_))
+                    .then(|| Tensor::from_slice(&group_baselines).to_device(device)),
+            }),
             advantages: Tensor::from_slice(&advantages).to_device(device),
             sequences: matches!(targets, PolicyTargets::SeatSequences(_)).then(|| SeatSequences {
                 owners: Tensor::from_slice(&owners).to_device(device),
@@ -255,9 +425,9 @@ impl Batch {
             .double_value(&[]);
         let policy = -clip.surrogate(&ratio, &self.advantages).mean(Kind::Float);
         let value = self
-            .returns
+            .value_targets
             .as_ref()
-            .map(|targets| net.value(&states).mse_loss(targets, Reduction::Mean));
+            .map(|targets| targets.loss(net.value(&states)));
         let metrics = [
             max_delta,
             clip_fraction,
